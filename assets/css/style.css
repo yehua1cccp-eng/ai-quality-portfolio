@@ -1172,6 +1172,11 @@ p.zh {
   overflow-wrap: break-word;
 }
 
+/* Project 01 work experience only: four meta items as a stable 2x2 grid on tablet/desktop. */
+.meta-grid--work {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 /* Numeric emphasis inside result lists */
 
 .num {
@@ -1507,6 +1512,13 @@ p.zh {
 
 /* 8. Responsive refinements ------------------------------------------------- */
 
+/* Project 01 work meta only: single column below tablet width so the four items stack cleanly. */
+@media (max-width: 767px) {
+  .meta-grid--work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 700px) {
   .compare-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1634,6 +1646,13 @@ p.zh {
 
   .hero-panel {
     padding: 1.4rem 1.1rem 1.5rem;
+  }
+}
+
+/* Project 01 work meta only: at 360px the Role line needs a hair less type size to stay on one line. */
+@media (max-width: 380px) {
+  .meta-grid--work dd {
+    font-size: 0.92rem;
   }
 }
 
