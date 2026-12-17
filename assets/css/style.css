@@ -1050,6 +1050,91 @@ p.zh {
   color: #b8934a;
 }
 
+/* Reconstructed evidence table (Case 003) */
+
+.evidence-panel {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.evidence-panel .subheading {
+  margin: 0 0 0.5rem;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.evidence-panel .evidence-disclaimer {
+  max-width: none;
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.evidence-panel .evidence-disclaimer--zh {
+  margin-bottom: 0.95rem;
+  color: var(--ink-zh);
+}
+
+.evidence-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.evidence-table thead th {
+  width: 40%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.evidence-table thead th:first-child {
+  width: 20%;
+}
+
+.evidence-table tbody th,
+.evidence-table tbody td {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.evidence-table tbody th {
+  background: var(--bg);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.evidence-table tbody td {
+  font-size: 0.95rem;
+}
+
+.evidence-table .cell-zh {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-zh);
+  font-size: 0.86em;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
 /* Project meta (dl grid) */
 
 .meta-grid {
@@ -1452,6 +1537,70 @@ p.zh {
 
   .pager-link {
     height: auto;
+  }
+
+  .evidence-table,
+  .evidence-table tbody,
+  .evidence-table tr,
+  .evidence-table th,
+  .evidence-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .evidence-table {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 1rem;
+  }
+
+  .evidence-table thead {
+    display: none;
+  }
+
+  .evidence-table tbody tr {
+    margin: 0 0 0.85rem;
+    padding: 0.95rem 1rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .evidence-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .evidence-table tbody th,
+  .evidence-table tbody td {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .evidence-table tbody th {
+    margin: 0 0 0.6rem;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .evidence-table tbody td {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .evidence-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    text-transform: uppercase;
   }
 }
 

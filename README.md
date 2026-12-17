@@ -36,10 +36,10 @@ ai-quality-portfolio/
 | --- | --- | --- |
 | 首页 | `index.html` | `../portfolio-source/首页.txt`（全部）；卡片使用的中文副名、项目编号取自 `测试.txt`、`案例.txt` 的案例名与项目名 |
 | About Me | `about.html` | `../portfolio-source/简介.txt`（全部） |
-| Evaluation Method | `methodology/evaluation-method.html` | `../portfolio-source/评估方法.txt`（全部） |
+| Evaluation Method | `methodology/evaluation-method.html` | `../portfolio-source/评估方法.txt`（原有内容保留）；按 Master 2026-12-17 要求补充 Naturalness / Ease of Use / Enjoyment，Clarity 调整为辅助观察项 |
 | Case 001 — Multi-turn Context Evaluation | `evaluation/multi-turn-context.html` | `../portfolio-source/测试.txt` 的 Case 001 全部小节 |
-| Case 002 — Comparative Response Evaluation | `evaluation/answer-comparison.html` | `../portfolio-source/测试.txt` 的 Case 002 全部小节 |
-| Case 003 — Factual Verification | `evaluation/factual-verification.html` | `../portfolio-source/测试.txt` 的 Case 003 全部小节 |
+| Case 002 — Comparative Response Evaluation | `evaluation/answer-comparison.html` | `../portfolio-source/测试.txt` 的 Case 002 全部小节；按 Master 要求把原英文称谓改为 separate assessment、原中文称谓改为「另一次评估」，结论（用户记平局、另一次评估更倾向 A、保留分歧）未变 |
+| Case 003 — Factual Verification | `evaluation/factual-verification.html` | `../portfolio-source/测试.txt` 的 Case 003 全部小节；按 Master 授权，在 Identified Issues 下新增由现有评测记录整理的对照表（平台支持、PDF 导出权限两条，并显示 Model B 相应问题）。两条记录内容由 Master 2026-12-17 提供，不冒充逐字原文、不补写模型回答原句；表上明确标注 `Reconstructed from existing evaluation notes. Not a verbatim quotation.` / `根据现有评测记录整理，并非原始资料或模型回答的逐字引用。` |
 | Project 01 — Game QA & Community Operations | `projects/game-qa.html` | `../portfolio-source/案例.txt` 的 Project 01 全部内容 |
 | Project 02 — Mental Omega 3.36 AI Configuration Audit | `projects/mental-omega-audit.html` | `../portfolio-source/案例.txt` 的 Project 02 全部内容 |
 | Project 03 — EU4 Mod Save-Load Crash Investigation | `projects/eu4-debugging.html` | `../portfolio-source/案例.txt` 的 Project 03 全部内容 |
@@ -104,20 +104,20 @@ ai-quality-portfolio/
 
 ## 内容忠实声明
 
-- 页面文案**逐字来自五份原始 `.doc` 提取文本**：`首页.txt`、`简介.txt`、`评估方法.txt`、`测试.txt`、`案例.txt`。原始提取件位于上级目录 `portfolio-source/`，不随站点发布。仅做了 HTML 转义（如 `&amp;`）、换行、分节与列表结构处理。
-- 页面中新增的只有界面性 / 导航性文字（如 Skip to content、Menu、Close、View case、View project、Previous/Next case、Previous/Next project、All evaluation cases、All QA projects、Read more about me、View evaluation method、About me、面包屑 `Home / Evaluation / Projects / Method / About`、eyebrow、页脚站名与姓名等）。
-- **未新增**任何经历、工作成果、测试数据、评分数字、结论、客户名、公司名、学校、职位或社交账号；页面的联系邮箱是 Master 提供的真实地址 yehua1cccp@gmail.com（见上文 Contact 区说明）；未把个人项目写成商业经历；未声称有商业 AI 评估经验；未夸大编程能力。
-- **评估案例不含数字评分，也没有 rubric 的 7 个维度标签**——原文没有，所以站点没有添加任何分数或「Factual Error / Hallucination」式标签。评估方法页只使用 `评估方法.txt` 自己的 5 个关注点（Accuracy / Context / Consistency / Helpfulness / Clarity）和 Issue Identification 四项。
+- 页面文案**除 Master 授权的修订外，逐字来自五份原始 `.doc` 提取文本**：`首页.txt`、`简介.txt`、`评估方法.txt`、`测试.txt`、`案例.txt`。原始提取件位于上级目录 `portfolio-source/`，不随站点发布。仅做了 HTML 转义（如 `&amp;`）、换行、分节与列表结构处理。本轮 Master 授权的修订为：① Case 002 结论只换称谓——英文由原独立评审称谓改为 `separate assessment`，中文由原称谓改为「另一次评估」，结论（用户记平局、另一次评估更倾向 A、保留分歧）未变；② Evaluation Method 在原有维度上补充 Naturalness / Ease of Use / Enjoyment 三个维度，Clarity 调整为辅助观察项；③ Case 003 的 Identified Issues 下新增由现有评测记录整理的对照表（平台支持、PDF 导出权限两条，并显示 Model B 相应问题）——两条记录内容由 Master 2026-12-17 提供，表上明确标注系据现有评测记录重构、并非逐字引用，不冒充原文、不补写模型回答原句。其余文案未改。
+- 页面中新增的只有界面性 / 导航性文字（如 Skip to content、Menu、Close、View case、View project、Previous/Next case、Previous/Next project、All evaluation cases、All QA projects、Read more about me、View evaluation method、About me、面包屑 `Home / Evaluation / Projects / Method / About`、eyebrow、页脚站名与姓名等）；以及 Master 2026-12-17 授权的修订内容（Case 002 称谓调整、Evaluation Method 三个补充维度与 Clarity 辅助观察项、Case 003 据现有评测记录整理并标明非逐字引用的对照表）。
+- **未新增**任何经历、工作成果、测试数据、评分数字、结论、客户名、公司名、学校、职位或社交账号；页面的联系邮箱是 Master 提供的真实地址 yehua1cccp@gmail.com（见上文 Contact 区说明）；未把个人项目写成商业经历；未声称有商业 AI 评估经验；未夸大编程能力。其中 Case 003 对照表的两条原始资料记录（Windows 和 macOS 桌面端、无移动端 App；PDF 导出仅 Pro 用户可用）与两条 Model B 问题记录，内容由 Master 提供并明确标为根据现有评测记录整理（重构），不是逐字引文，也未新增虚构的回答句子。
+- **评估案例不含数字评分，也没有 rubric 的 7 个维度标签**——原文没有，所以站点没有添加任何分数或「Factual Error / Hallucination」式标签。方法论正文在原有维度上按 Master 要求扩充为七维度（Accuracy, Context, Consistency, Helpfulness, Naturalness, Ease of Use, Enjoyment）+ Clarity 辅助观察项，原有 Issue Identification 四项保留；案例仍无数字评分、无 rubric 标签。
 - **Project 02** 角色保持 `Independent Project / AI-Assisted Configuration Analysis`；**Project 03** 角色保持 `QA Investigation / AI-Assisted Debugging`，不包装成商业工作；结果数字保持原文（324 TaskForce / 303 TeamType / 285 AITriggerTypes / 14,000 lines，网页中仅对原数字加粗着色，不改写句子）。
 - **EU4 案例**的 Note 用醒目琥珀色 callout 保留原句：`The investigation identified a likely cause. A confirmed final fix is not claimed.` 及中文 `本案例展示问题定位过程，不宣称已经独立完成最终修复。`
-- **Case 002 的分歧结论**原样保留：`The user recorded a tie, while the independent reviewer preferred Model A. The difference was preserved because the evaluators placed different weights on execution cost and task alignment.` 及中文 `用户记录的结论为平局，独立复核更倾向 A。双方对执行成本和任务适配性的权重不同，因此保留这一分歧。` 未改成任何一方获胜。
+- **Case 002 的分歧结论**保留原结论：`The user recorded a tie, while a separate assessment preferred Model A. The difference was preserved because the evaluators placed different weights on execution cost and task alignment.` 及中文 `用户记录的结论为平局，另一次评估更倾向 A。双方对执行成本和任务适配性的权重不同，因此保留这一分歧。` 按 Master 要求仅更换称谓（英文改为 `separate assessment`，中文改为「另一次评估」），结论（用户记平局、另一次评估更倾向 A、保留分歧）未变，未改成任何一方获胜。
 - `测试.txt` 中三个案例的「中文说明：」按素材原样呈现：每个案例只有一条 Model A 概括和一条 Model B 概括（Case 002 的原文写作 `A：` / `B：`），**没有**拆成与英文逐条对应的多条。
 - Case 001 的评测结论在素材中是两段英文后跟一段中文，页面按素材顺序呈现，没有拆改中文原句。
 
 ## 后续修改指南
 
 - **换联系邮箱**：当前联系邮箱已填：yehua1cccp@gmail.com。它是 `index.html` 的 `#contact` 区里的 `mailto:` 链接，形如 `<a href="mailto:yehua1cccp@gmail.com">yehua1cccp@gmail.com</a>`。以后若要更换，搜索 `id="contact"`，把该链接的 `href` 和链接文字同步改成新地址即可；不要改动其他文案。
-- **改文案**：每个页面的正文都是手写的静态 HTML，直接编辑对应文件即可。英文段落与中文段落分开：中文段落带 `lang="zh-CN"`（部分带 `class="zh"` 或 `zh-block`），请保留。改完可对照 `../portfolio-source/` 的原文核对；`EU4 Note`、`Case 002` 分歧结论、各案例的「中文说明：」请特别留意不要改写或合并。
+- **改文案**：每个页面的正文都是手写的静态 HTML，直接编辑对应文件即可。英文段落与中文段落分开：中文段落带 `lang="zh-CN"`（部分带 `class="zh"` 或 `zh-block`），请保留。改完可对照 `../portfolio-source/` 的原文核对；`EU4 Note`、`Case 002` 分歧结论、各案例的「中文说明：」请特别留意不要改写或合并。其中 `Case 002` 结论的当前措辞（用户记平局、另一次评估更倾向 A、保留分歧）与 Evaluation Method 的七维度 + Clarity 辅助观察项是 Master 授权的修订，请保持、不要按原文回退；其余仍按原文核对。Case 003 对照表上的中英文免责声明（非逐字引用标注）和两条记录请保留，不要去掉非逐字引用标注，也不要给表内文字加引号伪装成原文。
 - **改样式**：所有页面共用 `assets/css/style.css`。顶部 `:root` 集中定义颜色（`--bg`、`--surface`、`--ink`、`--muted`、`--line`、`--accent`、`--accent-soft`、`--note-bg`、`--note-line` 等）、字体栈与宽度变量；改后刷新浏览器（必要时 Ctrl+F5 清缓存）。
 - **新增一个案例或项目**：复制最接近的页面作为模板，修改 `<title>`、`meta description`、面包屑、标题块正文与底部 Previous/Next 导航；同时补上 `index.html` 对应卡片、各页面 header 下拉菜单里的链接，以及相邻页面的前后导航。站点没有模板引擎或构建步骤，header / footer 是每页手写的重复片段，需要一起更新。
 - **调整导航交互**：只涉及 `assets/js/main.js` 与 `assets/css/style.css` 中以 `.js` 或 `.nav-` / `.dropdown-` 开头的规则；修改后请回归测试：桌面点击下拉、点击外部、`Escape`、键盘 Tab 焦点、移动端 Menu/Close 平铺导航，以及禁用 JS 时全部链接仍可见可用。
