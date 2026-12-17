@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project 02 — Mental Omega 3.36 AI Configuration Audit | AI Quality Evaluation Portfolio</title>
-  <meta name="description" content="Project 02 — Mental Omega 3.36 AI Configuration Audit. Role: Independent Project / AI-Assisted Configuration Analysis. Added 324 TaskForce entries. Added 303 TeamType entries. Added 285 AITriggerTypes entries.">
+  <title>Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation | AI Quality Evaluation Portfolio</title>
+  <meta name="description" content="Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation. Independent Project. Deliverable: aimo2.ini — An additional INI configuration file based on AIMO. Reconstructed 9 factions and redesigned 214 AI combat formations.">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -46,7 +46,7 @@
             </button>
             <ul class="dropdown-menu" id="menu-projects">
               <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
-              <li><a href="../projects/mental-omega-audit.html" aria-current="page">Project 02 — Mental Omega 3.36 AI Configuration Audit</a></li>
+              <li><a href="../projects/mental-omega-audit.html" aria-current="page">Project 02 — Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</a></li>
               <li><a href="../projects/eu4-debugging.html">Project 03 — EU4 Mod Save-Load Crash Investigation</a></li>
             </ul>
           </li>
@@ -72,53 +72,122 @@
       </nav>
 
       <header class="page-head">
-        <p class="eyebrow">QA Projects <span aria-hidden="true">·</span> <span lang="zh-CN">质量保障项目经验</span></p>
-        <h1>Project 02 — Mental Omega 3.36 AI Configuration Audit</h1>
-        <p class="page-subtitle" lang="zh-CN">心灵终结 3.36 AI 配置审计与重构</p>
+        <p class="eyebrow">Independent Project <span aria-hidden="true">·</span> <span lang="zh-CN">独立项目</span></p>
+        <h1>Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</h1>
+        <p class="page-subtitle" lang="zh-CN">心灵终结 3.36 — AI 配置重构与质量验证</p>
       </header>
 
       <article class="prose">
-        <dl class="meta-grid">
-          <div class="meta-item">
-            <dt>Project:</dt>
-            <dd>Mental Omega 3.36</dd>
-          </div>
-          <div class="meta-item">
-            <dt>Role:</dt>
-            <dd>Independent Project / AI-Assisted Configuration Analysis</dd>
-          </div>
-        </dl>
+        <section lang="en" aria-labelledby="project-en">
+          <h2 id="project-en">English</h2>
 
-        <section aria-labelledby="work">
-          <h2 id="work">Work / <span lang="zh-CN">工作内容</span></h2>
+          <dl class="meta-grid">
+            <div class="meta-item">
+              <dt>Project Type:</dt>
+              <dd>Independent Project</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Deliverable:</dt>
+              <dd><code>aimo2.ini</code> — An additional INI configuration file based on AIMO.</dd>
+            </div>
+          </dl>
+
+          <h3 class="subheading">Project Overview</h3>
+          <p>The original AI system had limited squad compositions, insufficient formation variety, and an excessive number of available teams, making it difficult for the AI to consistently select effective combat formations.</p>
+
+          <h3 class="subheading">Key Contributions</h3>
+
+          <p><strong>1. AI Formation Reconstruction</strong></p>
           <ul class="bullet-list">
-            <li>Reworked AI team configurations across 9 factions.</li>
-            <li>Analyzed TaskForce, TeamType, and AITriggerTypes relationships.</li>
-            <li>Used AI-assisted analysis and static checks to identify configuration inconsistencies.</li>
-            <li>Manually reviewed generated changes and validated in-game behavior.</li>
+            <li>Reconstructed <strong class="num">9</strong> factions across the Allies, Soviets, and Epsilon faction groups.</li>
+            <li>Redesigned <strong class="num">214</strong> AI combat formations covering land, air, naval, and base defense roles.</li>
+            <li>Established T1–T4 technology progression and corresponding unit deployment conditions.</li>
+            <li>Revised production logic involving barracks, war factories, radar, technology structures, and economy development.</li>
           </ul>
-          <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>重构 9 个阵营的 AI 队伍配置。</li>
-            <li>分析 TaskForce、TeamType 和 AITriggerTypes 之间的关联。</li>
-            <li>利用 AI 辅助分析和静态检查发现配置问题。</li>
-            <li>人工审核修改内容，并通过游戏测试验证行为。</li>
+
+          <p><strong>2. Configuration Management &amp; Auditing</strong></p>
+          <ul class="bullet-list">
+            <li>Managed <strong class="num">324</strong> TaskForce entries, <strong class="num">303</strong> TeamType entries, and <strong class="num">285</strong> AITriggerTypes entries.</li>
+            <li>Audited configuration registration, references, technology conditions, and game-mode restrictions.</li>
+            <li>Removed <strong class="num">420+</strong> original AI triggers.</li>
+            <li>Reviewed over <strong class="num">14,000</strong> lines of INI configuration.</li>
           </ul>
+
+          <p><strong>3. Automated Generation &amp; Validation</strong></p>
+          <ul class="bullet-list">
+            <li>Used Python to generate INI configurations from XLSX formation tables.</li>
+            <li>Established a three-stage Dry-run, Apply, and Verify workflow.</li>
+            <li>Applied assertions and static checks to validate configuration structures and references.</li>
+            <li>Conducted in-game testing and controlled comparisons to verify actual AI behavior.</li>
+          </ul>
+
+          <p><strong>4. Defect Investigation</strong></p>
+          <ul class="bullet-list">
+            <li>Identified issues including missing registrations, dangling references, and ID conflicts.</li>
+            <li>Documented and addressed <strong class="num">56</strong> configuration structure risks.</li>
+          </ul>
+
+          <h3 class="subheading">Project Outcome</h3>
+          <p>Delivered <code>aimo2.ini</code>, an additional AI configuration file designed to work with AIMO.</p>
+
+          <h3 class="subheading">Core Skills</h3>
+          <p>Complex Configuration Analysis, Rule Auditing, Python-Assisted Automation, Defect Investigation, Static Validation, and Dynamic Testing.</p>
         </section>
 
-        <section aria-labelledby="results">
-          <h2 id="results">Results / <span lang="zh-CN">工作成果</span></h2>
-          <ul class="bullet-list">
-            <li>Added <strong class="num">324</strong> TaskForce entries.</li>
-            <li>Added <strong class="num">303</strong> TeamType entries.</li>
-            <li>Added <strong class="num">285</strong> AITriggerTypes entries.</li>
-            <li>Worked with a configuration set exceeding <strong class="num">14,000</strong> lines.</li>
-          </ul>
+        <section lang="zh-CN" aria-labelledby="project-zh">
+          <h2 id="project-zh">中文</h2>
+
+          <dl class="meta-grid">
+            <div class="meta-item">
+              <dt>项目类型：</dt>
+              <dd>独立项目</dd>
+            </div>
+            <div class="meta-item">
+              <dt>项目成果：</dt>
+              <dd><code>aimo2.ini</code>（基于 AIMO 的附加 INI 配置文件）</dd>
+            </div>
+          </dl>
+
+          <h3 class="subheading">项目背景</h3>
+          <p class="zh">原版 AI 编队存在构成单一、可用编队数量有限、小队数量过多等问题，导致 AI 难以稳定抽取高质量作战部队。</p>
+
+          <h3 class="subheading">主要工作</h3>
+
+          <p class="zh"><strong>1. AI 编队体系重构</strong></p>
           <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>新增 324 条 TaskForce。</li>
-            <li>新增 303 条 TeamType。</li>
-            <li>新增 285 条 AITriggerTypes。</li>
-            <li>处理超过 14,000 行的配置内容。</li>
+            <li>重构盟军、苏联、厄普西隆三个阵营体系下的 <strong class="num">9</strong> 个阵营。</li>
+            <li>重新设计 <strong class="num">214</strong> 支 AI 作战编队，覆盖陆军、空军、海军和基地防御。</li>
+            <li>建立 T1–T4 科技阶段及对应的部队生成条件。</li>
+            <li>调整兵营、重工、雷达、科技设施和经济发展之间的建造逻辑。</li>
           </ul>
+
+          <p class="zh"><strong>2. 配置管理与审计</strong></p>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>管理 <strong class="num">324</strong> 个 TaskForce、<strong class="num">303</strong> 个 TeamType 和 <strong class="num">285</strong> 条 AITriggerTypes。</li>
+            <li>处理配置注册、引用关系、科技条件及游戏模式启用条件。</li>
+            <li>清理 <strong class="num">420+</strong> 条原版 AI 触发器。</li>
+            <li>对 <strong class="num">14,000+</strong> 行 INI 配置进行结构检查。</li>
+          </ul>
+
+          <p class="zh"><strong>3. 自动化生成与验证</strong></p>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>使用 Python 根据 XLSX 配队表生成 INI 配置。</li>
+            <li>建立 Dry-run、Apply、Verify 三阶段流程。</li>
+            <li>使用断言检查和静态审计验证配置结构及引用关系。</li>
+            <li>通过游戏内测试和对照实验验证实际 AI 行为。</li>
+          </ul>
+
+          <p class="zh"><strong>4. 缺陷调查</strong></p>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>定位配置注册缺失、悬空引用及编号冲突等问题。</li>
+            <li>记录并处理 <strong class="num">56</strong> 处配置结构风险。</li>
+          </ul>
+
+          <h3 class="subheading">项目成果</h3>
+          <p class="zh">交付 <code>aimo2.ini</code>，作为基于 AIMO 的独立附加 AI 配置文件。</p>
+
+          <h3 class="subheading">核心能力</h3>
+          <p class="zh">复杂配置分析、规则审查、Python 辅助自动化、缺陷调查、静态验证与动态测试。</p>
         </section>
       </article>
 
