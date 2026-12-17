@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 001 — Multi-turn Context Evaluation | AI Quality Evaluation Portfolio</title>
+  <meta name="description" content="Evaluate whether an AI model can retain user information and correctly update its understanding across multiple conversation turns.">
+  <meta name="theme-color" content="#0e5c4f">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-text">AI Quality Portfolio</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-icon" aria-hidden="true">≡</span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">Home</a>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Evaluation</span>
+            <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-evaluation">
+              Evaluation <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-evaluation">
+              <li><a href="../evaluation/multi-turn-context.html" aria-current="page">Case 001 — Multi-turn Context Evaluation</a></li>
+              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/factual-verification.html">Case 003 — Factual Verification</a></li>
+            </ul>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Projects</span>
+            <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-projects">
+              Projects <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-projects">
+              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
+              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 AI Configuration Audit</a></li>
+              <li><a href="../projects/eu4-debugging.html">Project 03 — EU4 Mod Save-Load Crash Investigation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../methodology/evaluation-method.html">Method</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../about.html">About</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="../index.html#evaluation">Evaluation</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Case 001</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <p class="eyebrow">Evaluation</p>
+        <h1>Case 001 — <span class="nowrap">Multi-turn</span> Context Evaluation</h1>
+        <p class="page-subtitle" lang="zh-CN">多轮上下文评测</p>
+      </header>
+
+      <article class="prose">
+        <section aria-labelledby="objective">
+          <h2 id="objective">1. Test Objective / <span lang="zh-CN">测试目的</span></h2>
+          <p>Evaluate whether an AI model can retain user information and correctly update its understanding across multiple conversation turns.</p>
+          <p class="zh" lang="zh-CN">检查 AI 能否记住多轮对话中的用户信息，并根据后续补充正确更新判断。</p>
+        </section>
+
+        <section aria-labelledby="process">
+          <h2 id="process">2. Test Process / <span lang="zh-CN">测试过程</span></h2>
+          <p>The user gradually provided information about their work experience, language proficiency, available working hours, and career preferences.</p>
+          <p class="zh" lang="zh-CN">用户逐步提供工作经历、语言能力、可投入时间和职业偏好，要求模型推荐合适的远程 AI 评测岗位。</p>
+        </section>
+
+        <section aria-labelledby="issues">
+          <h2 id="issues">3. Identified Issues / <span lang="zh-CN">发现的问题</span></h2>
+          <div class="compare-grid">
+            <div class="compare-card compare-card--a">
+              <h3 class="compare-title">Model A</h3>
+              <ul>
+                <li>Mostly retained the user's background and preferences.</li>
+                <li>Made some assumptions about part-time opportunities and contract conditions without specific evidence.</li>
+              </ul>
+            </div>
+            <div class="compare-card compare-card--b">
+              <h3 class="compare-title">Model B</h3>
+              <ul>
+                <li>Invented commercial AI evaluation experience.</li>
+                <li>Changed the user's availability from 30 to 40 hours per week.</li>
+                <li>Overstated the user's English proficiency.</li>
+                <li>Recommended programming-intensive roles despite the user's stated preferences.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="zh-block" lang="zh-CN">
+            <p class="zh-label"><strong>中文说明：</strong></p>
+            <ul>
+              <li>Model A：整体理解正确，但对兼职机会和合同条件有未经确认的推断。</li>
+              <li>Model B：虚构商业 AI 评测经历、错误修改工作时间、夸大英语能力，并推荐不符合用户偏好的开发岗位。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="conclusion">
+          <h2 id="conclusion">4. Evaluation Conclusion / <span lang="zh-CN">评测结论</span></h2>
+          <p>Model A performed better in context retention and user requirement alignment.</p>
+          <p>Model B demonstrated significant context misuse despite fluent language.</p>
+          <p class="zh" lang="zh-CN">Model A 在上下文保持和需求理解方面表现更好。Model B 虽然表达流畅，但存在明显的上下文误用。</p>
+        </section>
+      </article>
+
+      <nav class="pager" aria-label="Case navigation">
+        <ul class="pager-list">
+          <li class="pager-all">
+            <a class="pager-all-link" href="../index.html#evaluation">All evaluation cases</a>
+          </li>
+          <li class="pager-next">
+            <a class="pager-link" href="answer-comparison.html">
+              <span class="pager-label">Next case</span>
+              <span class="pager-title">Case 002 — Comparative Response Evaluation</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">AI Quality Evaluation Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../methodology/evaluation-method.html">Method</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

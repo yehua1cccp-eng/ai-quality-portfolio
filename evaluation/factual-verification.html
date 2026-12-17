@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 003 — Factual Verification | AI Quality Evaluation Portfolio</title>
+  <meta name="description" content="Evaluate whether AI models can accurately summarize product information without inventing unsupported features or omitting important restrictions.">
+  <meta name="theme-color" content="#0e5c4f">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-text">AI Quality Portfolio</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-icon" aria-hidden="true">≡</span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">Home</a>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Evaluation</span>
+            <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-evaluation">
+              Evaluation <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-evaluation">
+              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
+              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/factual-verification.html" aria-current="page">Case 003 — Factual Verification</a></li>
+            </ul>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Projects</span>
+            <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-projects">
+              Projects <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-projects">
+              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
+              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 AI Configuration Audit</a></li>
+              <li><a href="../projects/eu4-debugging.html">Project 03 — EU4 Mod Save-Load Crash Investigation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../methodology/evaluation-method.html">Method</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../about.html">About</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="../index.html#evaluation">Evaluation</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Case 003</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <p class="eyebrow">Evaluation</p>
+        <h1>Case 003 — Factual Verification</h1>
+        <p class="page-subtitle" lang="zh-CN">事实核查评测</p>
+      </header>
+
+      <article class="prose">
+        <section aria-labelledby="objective">
+          <h2 id="objective">1. Test Objective / <span lang="zh-CN">测试目的</span></h2>
+          <p>Evaluate whether AI models can accurately summarize product information without inventing unsupported features or omitting important restrictions.</p>
+          <p class="zh" lang="zh-CN">检查 AI 能否准确总结产品资料，避免编造功能或遗漏重要限制。</p>
+        </section>
+
+        <section aria-labelledby="process">
+          <h2 id="process">2. Test Process / <span lang="zh-CN">测试过程</span></h2>
+          <p>Models were asked to summarize TaskNote 2.4 using seven supplied product facts, including platform availability, offline editing, cloud synchronization, subscription limits, and PDF export.</p>
+          <p class="zh" lang="zh-CN">要求模型根据 TaskNote 2.4 的七条产品资料，总结平台支持、离线编辑、云同步、订阅限制和 PDF 导出功能。</p>
+        </section>
+
+        <section aria-labelledby="issues">
+          <h2 id="issues">3. Identified Issues / <span lang="zh-CN">发现的问题</span></h2>
+          <div class="compare-grid">
+            <div class="compare-card compare-card--a">
+              <h3 class="compare-title">Model A</h3>
+              <ul>
+                <li>Claimed offline edits would automatically synchronize, which was not confirmed by the source.</li>
+              </ul>
+            </div>
+            <div class="compare-card compare-card--b">
+              <h3 class="compare-title">Model B</h3>
+              <ul>
+                <li>Invented Android support.</li>
+                <li>Incorrectly claimed Free users could export PDF.</li>
+                <li>Added unsupported "advanced export features".</li>
+                <li>Omitted the internet requirement for cloud synchronization.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="zh-block" lang="zh-CN">
+            <p class="zh-label"><strong>中文说明：</strong></p>
+            <ul>
+              <li>A：擅自声称离线编辑会自动同步。</li>
+              <li>B：虚构 Android 支持、错误描述免费版 PDF 导出权限、增加未经证实的高级导出功能，并遗漏云同步的网络要求。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="conclusion">
+          <h2 id="conclusion">4. Evaluation Conclusion / <span lang="zh-CN">评测结论</span></h2>
+          <p>Model A was preferred because it contained fewer factual and information-quality issues. However, it was not completely error-free.</p>
+          <p class="zh" lang="zh-CN">Model A 更好，但并非完全正确。B 存在更多事实错误和信息遗漏。</p>
+        </section>
+      </article>
+
+      <nav class="pager" aria-label="Case navigation">
+        <ul class="pager-list">
+          <li class="pager-prev">
+            <a class="pager-link" href="answer-comparison.html">
+              <span class="pager-label">Previous case</span>
+              <span class="pager-title">Case 002 — Comparative Response Evaluation</span>
+            </a>
+          </li>
+          <li class="pager-all">
+            <a class="pager-all-link" href="../index.html#evaluation">All evaluation cases</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">AI Quality Evaluation Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../methodology/evaluation-method.html">Method</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

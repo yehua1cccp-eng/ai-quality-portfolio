@@ -1,0 +1,1500 @@
+/* ==========================================================================
+   AI Quality Evaluation Portfolio — shared stylesheet
+   Plain CSS, no build step, no external resources.
+
+   1. Tokens
+   2. Base & accessibility
+   3. Header / navigation (no-JS baseline first, .js overrides below)
+   4. Footer
+   5. Shared page furniture (breadcrumbs, page head, prose, Chinese notes)
+   6. Components (buttons, cards, compare grid, meta, callout, pager, skills)
+   7. Home page (hero, sections)
+   8. Responsive refinements
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #18201d;
+  --muted: #56635e;
+  --line: #dfe3dd;
+  --accent: #0e5c4f;
+  --accent-strong: #0a443a;
+  --accent-soft: #e4efec;
+  --accent-line: #a9c6be;
+  --ink-zh: #44534d;
+  --note-bg: #fbf4e2;
+  --note-line: #e0cc9b;
+  --note-ink: #4a3b16;
+  --sans: "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --serif: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
+  --radius: 10px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(24, 32, 29, 0.03);
+  --shadow-hover: 0 6px 18px rgba(24, 32, 29, 0.08);
+  --shadow-menu: 0 12px 28px rgba(24, 32, 29, 0.12);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container: 1160px;
+  --narrow: 880px;
+  --header-h: 4.5rem;
+}
+
+/* 2. Base & accessibility --------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+code {
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  background: rgba(24, 32, 29, 0.06);
+  color: var(--ink);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Keep hyphenated names in titles and the Chinese half of bilingual headings
+   together; they may still wrap as a whole at the spaces around them. */
+.nowrap {
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--narrow);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-250%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* 3. Header / navigation ---------------------------------------------------- */
+/* Baseline (no JS): everything is expanded and stays reachable in normal flow.
+   Every collapsed or inline layout below is scoped under html.js. */
+
+.site-header {
+  position: relative;
+  z-index: 60;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.7rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-nav {
+  flex-basis: 100%;
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.15rem 0 0.25rem;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.nav-link:hover,
+button.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link[aria-current="page"],
+.nav-link.is-active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* No-JS baseline: the caret and the static group label stay hidden by default. */
+.caret {
+  display: none;
+  font-size: 0.72em;
+  line-height: 1;
+}
+
+.nav-group-label {
+  display: none;
+}
+
+/* No-JS baseline: the dropdown buttons are inert without JS, so hide them and
+   show the static group label instead; the sub-menus stay flat and visible. */
+html:not(.js) .nav-item--dropdown > .dropdown-toggle {
+  display: none;
+}
+
+html:not(.js) .nav-group-label {
+  display: block;
+  padding: 0.75rem 0.6rem 0.25rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.nav-toggle {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  border-color: var(--accent);
+}
+
+.nav-toggle-icon {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* No-JS baseline: sub-menus simply flow inline underneath their group button. */
+.dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin: 0 0 0.35rem 0.55rem;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.dropdown-menu a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Desktop (with JS): horizontal navigation with click-to-open dropdowns. */
+@media (min-width: 861px) {
+  .js .header-inner {
+    flex-wrap: nowrap;
+    gap: 1rem 1.5rem;
+    min-height: var(--header-h);
+    padding-block: 0;
+  }
+
+  .js .site-nav {
+    flex-basis: auto;
+    width: auto;
+    margin-left: auto;
+  }
+
+  .js .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0;
+  }
+
+  .js .nav-toggle {
+    display: none;
+  }
+
+  .js .nav-link {
+    padding: 0.5rem 0.65rem;
+    white-space: nowrap;
+  }
+
+  .js .caret {
+    display: inline-block;
+  }
+
+  .js .nav-item--dropdown.is-open > .dropdown-toggle {
+    color: var(--accent);
+  }
+
+  .js .nav-item--dropdown.is-open > .dropdown-toggle .caret {
+    transform: rotate(180deg);
+  }
+
+  .js .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.2rem);
+    right: 0;
+    left: auto;
+    z-index: 80;
+    display: none;
+    width: min(23rem, calc(100vw - 2rem));
+    gap: 0;
+    margin: 0;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-menu);
+  }
+
+  .js .nav-item--dropdown.is-open > .dropdown-menu {
+    display: block;
+  }
+
+  .js .dropdown-menu li + li {
+    margin-top: 0.1rem;
+  }
+
+  .js .dropdown-menu a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .js .dropdown-menu a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .js .dropdown-menu a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+/* Mobile (with JS): hamburger toggles one flat panel; sub-items are always shown. */
+@media (max-width: 860px) {
+  .js .header-inner {
+    gap: 0.35rem 1rem;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js .site-nav {
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+  }
+
+  .js .nav-list {
+    flex-direction: column;
+    gap: 0.05rem;
+    padding: 0.15rem 0 0.5rem;
+  }
+
+  .js .nav-link {
+    display: flex;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+    font-size: 1rem;
+  }
+
+  .js .nav-link.is-active {
+    border-bottom-color: transparent;
+  }
+
+  .js .nav-link[aria-current="page"],
+  .js .nav-link.is-active {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* The dropdown button is a desktop-only control; on small screens the group
+     label is plain text and its links are always visible. */
+  .js .nav-item--dropdown > .dropdown-toggle {
+    display: none;
+  }
+
+  .js .nav-group-label {
+    display: block;
+    padding: 0.75rem 0.75rem 0.25rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .js .dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    margin: 0 0 0.3rem 0.75rem;
+    padding: 0 0 0 0.85rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .js .dropdown-menu a {
+    display: block;
+    padding: 0.55rem 0.6rem;
+    border-left: 3px solid transparent;
+    border-radius: 0 6px 6px 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .js .dropdown-menu a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .js .dropdown-menu a[aria-current="page"] {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 700;
+  }
+}
+
+/* 4. Footer ----------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.6rem;
+}
+
+.footer-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.footer-sep {
+  color: var(--accent);
+}
+
+.footer-name {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* 5. Shared page furniture -------------------------------------------------- */
+
+.page {
+  padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
+}
+
+/* Breadcrumbs */
+
+.breadcrumbs {
+  padding-top: clamp(1.1rem, 3vw, 1.75rem);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.breadcrumbs li + li {
+  margin-left: 0.15rem;
+}
+
+.breadcrumb-sep {
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: #b9c2bd;
+  text-underline-offset: 0.2em;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Page title block */
+
+.page-head {
+  margin-bottom: clamp(1.6rem, 3.5vw, 2.4rem);
+  padding: clamp(1.4rem, 3.5vw, 2.4rem) 0 clamp(1.4rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 0.65rem;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.page-head h1 {
+  font-size: clamp(1.75rem, 4vw, 2.55rem);
+  letter-spacing: -0.012em;
+  line-height: 1.17;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.page-subtitle {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.page-subtitle::before {
+  content: "";
+  display: inline-block;
+  width: 1.35rem;
+  height: 2px;
+  margin-right: 0.55rem;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+/* Long-form content */
+
+.prose {
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.prose > section + section {
+  margin-top: clamp(1.75rem, 3.8vw, 2.4rem);
+  padding-top: clamp(1.75rem, 3.8vw, 2.4rem);
+  border-top: 1px solid var(--line);
+}
+
+.prose h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.3rem, 2.3vw, 1.55rem);
+  letter-spacing: -0.005em;
+  line-height: 1.32;
+  overflow-wrap: break-word;
+}
+
+.prose h2 > span[lang="zh-CN"] {
+  white-space: nowrap;
+}
+
+.prose p {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+}
+
+.prose > section > :last-child {
+  margin-bottom: 0;
+}
+
+.subheading {
+  margin: 1.75rem 0 0.8rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Chinese text is auxiliary: a step lighter and smaller, with an accent hairline. */
+
+.zh,
+.zh-block {
+  color: var(--ink-zh);
+  font-size: 0.95em;
+  line-height: 1.75;
+}
+
+p.zh {
+  max-width: 68ch;
+  margin: 0.9rem 0 1rem;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--accent-line);
+}
+
+.bullet-list {
+  display: grid;
+  gap: 0.42rem;
+  max-width: 68ch;
+  margin: 0.25rem 0 1rem;
+  padding-left: 1.35rem;
+  list-style: disc;
+}
+
+.bullet-list li {
+  padding-left: 0.1rem;
+  line-height: 1.68;
+}
+
+.bullet-list li::marker {
+  color: var(--muted);
+}
+
+.bullet-list.zh-list {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.45rem;
+  border-left: 2px solid var(--accent-line);
+  color: var(--ink-zh);
+  font-size: 0.95em;
+  line-height: 1.75;
+}
+
+.bullet-list.zh-list li {
+  line-height: 1.75;
+}
+
+.bullet-list.zh-list li::marker {
+  color: var(--accent);
+}
+
+/* Focus points and issue-identification items (methodology page) */
+
+.focus-list {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 68ch;
+  margin: 0.25rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-list li {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-line);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+  line-height: 1.65;
+}
+
+.focus-list strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Principle paragraph on the methodology page */
+
+.prose .principle {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* "中文说明：" block used under the Model A / Model B comparison cards. */
+
+.zh-block {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.2rem 1.05rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+}
+
+.zh-block .zh-label {
+  max-width: none;
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.zh-block ul {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 68ch;
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.zh-block li {
+  padding-left: 0.1rem;
+  line-height: 1.75;
+}
+
+.zh-block li::marker {
+  color: var(--accent);
+}
+
+/* 6. Components ------------------------------------------------------------- */
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-strong);
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+/* Card grid (home: evaluation cases, QA projects) */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.15rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.35rem 1.4rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.card:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.34;
+  overflow-wrap: break-word;
+}
+
+.card-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Stretch the title link over the whole card. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.card-desc {
+  flex-grow: 1;
+  margin: 0.85rem 0 1.15rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* Model A / Model B comparison cards (cases) */
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.15rem 0 0;
+}
+
+.compare-card {
+  min-width: 0;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.compare-card--a {
+  border-top-color: var(--accent);
+}
+
+.compare-card--b {
+  border-top-color: var(--note-line);
+}
+
+.compare-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.compare-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.compare-card--b .compare-title::before {
+  background: #b8934a;
+}
+
+.compare-card ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.compare-card li {
+  padding-left: 0.1rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.compare-card li::marker {
+  color: var(--muted);
+}
+
+.compare-card--a li::marker {
+  color: var(--accent);
+}
+
+.compare-card--b li::marker {
+  color: #b8934a;
+}
+
+/* Project meta (dl grid) */
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.meta-item {
+  min-width: 0;
+}
+
+.meta-grid dt {
+  margin: 0 0 0.15rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.meta-grid dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* Numeric emphasis inside result lists */
+
+.num {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* EU4 amber note callout */
+
+.callout {
+  margin-top: clamp(1.75rem, 3.8vw, 2.4rem);
+  padding: clamp(1.15rem, 3vw, 1.6rem) clamp(1.2rem, 3vw, 1.6rem);
+  border: 1px solid var(--note-line);
+  border-left: 4px solid #c29a4a;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--note-bg);
+  color: var(--note-ink);
+}
+
+.callout h2 {
+  margin: 0 0 0.6rem;
+  color: #372a0d;
+  font-size: clamp(1.15rem, 2vw, 1.3rem);
+  line-height: 1.3;
+}
+
+.callout p {
+  max-width: 68ch;
+  margin: 0 0 0.65rem;
+  color: var(--note-ink);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.callout .zh {
+  margin: 0.75rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--note-line);
+  color: var(--note-ink);
+  font-size: 0.96em;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+/* Previous / next navigation at the bottom of case and project pages */
+
+.pager {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(1.4rem, 3vw, 1.9rem);
+  border-top: 1px solid var(--line);
+}
+
+.pager-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.75rem 1.1rem;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pager-prev {
+  grid-column: 1;
+}
+
+.pager-all {
+  grid-column: 2;
+  align-self: center;
+  text-align: center;
+}
+
+.pager-next {
+  grid-column: 3;
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.pager-link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.pager-link:hover .pager-title {
+  color: var(--accent);
+}
+
+.pager-next .pager-link {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pager-label {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.pager-title {
+  color: var(--ink);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.42;
+  overflow-wrap: break-word;
+}
+
+.pager-all-link {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pager-all-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Skill lists (home Core Skills, about Key Skills / 核心技能) */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-grid li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.skill-grid li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.42rem;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent-soft);
+}
+
+/* 7. Home page -------------------------------------------------------------- */
+
+.hero {
+  padding: clamp(2rem, 5.5vw, 4.25rem) 0 clamp(1.25rem, 3vw, 2rem);
+}
+
+.hero-panel {
+  padding: clamp(1.6rem, 4.5vw, 3.4rem) clamp(1.3rem, 4.5vw, 3.4rem);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, rgba(14, 92, 79, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 92, 79, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.hero h1 {
+  font-size: clamp(2.05rem, 5.4vw, 3.4rem);
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  margin: 0.75rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.02rem, 2vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hero-tagline {
+  display: inline-block;
+  max-width: 100%;
+  margin: 1.15rem 0 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.55;
+}
+
+.hero-lead {
+  max-width: 62ch;
+  margin: 1.5rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.02rem, 1.6vw, 1.12rem);
+  line-height: 1.72;
+}
+
+.hero-lead--zh {
+  max-width: 62ch;
+  margin-top: 0.9rem;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--accent-line);
+  color: var(--ink-zh);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
+}
+
+.home-section {
+  padding-block: clamp(2.4rem, 5vw, 3.75rem);
+}
+
+.home-section + .home-section {
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  margin-bottom: clamp(1.25rem, 2.8vw, 1.8rem);
+}
+
+.section-title {
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.title-arrow {
+  display: inline-block;
+  margin-inline: 0.12em;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+.title-target {
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.section-lede {
+  max-width: 68ch;
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.about-panel {
+  padding: clamp(1.4rem, 3.5vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.about-panel .section-head {
+  margin-bottom: 0.9rem;
+}
+
+.about-panel p {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.contact {
+  padding-block: clamp(2rem, 4.5vw, 3rem);
+}
+
+.contact-line {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.contact-line strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 8. Responsive refinements ------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pager-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .pager-prev,
+  .pager-all,
+  .pager-next {
+    grid-column: 1;
+  }
+
+  .pager-all {
+    text-align: left;
+  }
+
+  .pager-all-link {
+    display: block;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .pager-link {
+    height: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    gap: 0.5rem;
+    font-size: 0.97rem;
+  }
+
+  .brand-mark {
+    width: 1.95rem;
+    height: 1.95rem;
+    font-size: 1.05rem;
+  }
+
+  .nav-toggle {
+    padding: 0.4rem 0.65rem;
+  }
+
+  .card {
+    padding: 1.2rem 1.15rem 1.05rem;
+  }
+
+  .meta-grid {
+    padding: 0.95rem 1rem;
+  }
+
+  .zh-block {
+    padding: 0.9rem 1rem;
+  }
+
+  .hero-panel {
+    padding: 1.4rem 1.1rem 1.5rem;
+  }
+}
+
+/* No motion is used anywhere on the site; keep it that way if reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

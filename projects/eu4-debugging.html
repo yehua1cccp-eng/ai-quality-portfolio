@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 03 — EU4 Mod Save-Load Crash Investigation | AI Quality Evaluation Portfolio</title>
+  <meta name="description" content="Project 03 — EU4 Mod Save-Load Crash Investigation. Role: QA Investigation / AI-Assisted Debugging. The investigation identified a likely cause. A confirmed final fix is not claimed.">
+  <meta name="theme-color" content="#0e5c4f">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-text">AI Quality Portfolio</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-icon" aria-hidden="true">≡</span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">Home</a>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Evaluation</span>
+            <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-evaluation">
+              Evaluation <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-evaluation">
+              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
+              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/factual-verification.html">Case 003 — Factual Verification</a></li>
+            </ul>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Projects</span>
+            <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-projects">
+              Projects <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-projects">
+              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
+              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 AI Configuration Audit</a></li>
+              <li><a href="../projects/eu4-debugging.html" aria-current="page">Project 03 — EU4 Mod Save-Load Crash Investigation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../methodology/evaluation-method.html">Method</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../about.html">About</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="../index.html#projects">Projects</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Project 03</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <p class="eyebrow">QA Projects <span aria-hidden="true">·</span> <span lang="zh-CN">质量保障项目经验</span></p>
+        <h1>Project 03 — EU4 Mod <span class="nowrap">Save-Load</span> Crash Investigation</h1>
+        <p class="page-subtitle" lang="zh-CN">EU4 Mod 存档加载崩溃调查</p>
+      </header>
+
+      <article class="prose">
+        <dl class="meta-grid">
+          <div class="meta-item">
+            <dt>Project:</dt>
+            <dd>EU4 Mod Environment</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Role:</dt>
+            <dd>QA Investigation / AI-Assisted Debugging</dd>
+          </div>
+        </dl>
+
+        <section aria-labelledby="work">
+          <h2 id="work">Work / <span lang="zh-CN">工作内容</span></h2>
+          <ul class="bullet-list">
+            <li>Investigated a save-load crash in an environment with 30+ mods.</li>
+            <li>Compared potential causes across mods, saves, and gameplay conditions.</li>
+            <li>Collaborated with another tester and used AI-assisted analysis to narrow down the issue.</li>
+            <li>Traced a recurring event reference chain associated with the crash.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>在包含 30 多个 Mod 的环境中调查存档加载崩溃。</li>
+            <li>对比 Mod、存档及游戏过程中的潜在原因。</li>
+            <li>与另一名测试者协作，利用 AI 辅助分析缩小排查范围。</li>
+            <li>定位到与崩溃相关的周期性事件引用链。</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="findings">
+          <h2 id="findings">Findings / <span lang="zh-CN">调查发现</span></h2>
+          <ul class="bullet-list">
+            <li>Event <code>genoa_bank.99</code> was triggered every 30 days.</li>
+            <li>Its <code>from</code> reference chain accumulated to approximately 1,840 layers after around 150 in-game years.</li>
+            <li>The accumulated reference chain was associated with the save-load crash.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li><code>genoa_bank.99</code> 每 30 天触发一次。</li>
+            <li>游戏运行约 150 年后，其 <code>from</code> 引用链累积至约 1,840 层。</li>
+            <li>该引用链累积现象与存档加载崩溃有关。</li>
+          </ul>
+        </section>
+
+        <aside class="callout" aria-labelledby="note-title" role="note">
+          <h2 id="note-title">Note / <span lang="zh-CN">说明</span></h2>
+          <p>The investigation identified a likely cause. A confirmed final fix is not claimed.</p>
+          <p class="zh" lang="zh-CN">本案例展示问题定位过程，不宣称已经独立完成最终修复。</p>
+        </aside>
+      </article>
+
+      <nav class="pager" aria-label="Project navigation">
+        <ul class="pager-list">
+          <li class="pager-prev">
+            <a class="pager-link" href="mental-omega-audit.html">
+              <span class="pager-label">Previous project</span>
+              <span class="pager-title">Project 02 — Mental Omega 3.36 AI Configuration Audit</span>
+            </a>
+          </li>
+          <li class="pager-all">
+            <a class="pager-all-link" href="../index.html#projects">All QA projects</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">AI Quality Evaluation Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../methodology/evaluation-method.html">Method</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

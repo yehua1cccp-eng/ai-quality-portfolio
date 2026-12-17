@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation Method | AI Quality Evaluation Portfolio</title>
+  <meta name="description" content="I evaluate AI responses based on the user's request, available context, and verifiable evidence. My evaluation focuses on: Accuracy, Context, Consistency, Helpfulness, Clarity.">
+  <meta name="theme-color" content="#0e5c4f">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-text">AI Quality Portfolio</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-icon" aria-hidden="true">≡</span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">Home</a>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Evaluation</span>
+            <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-evaluation">
+              Evaluation <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-evaluation">
+              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
+              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/factual-verification.html">Case 003 — Factual Verification</a></li>
+            </ul>
+          </li>
+          <li class="nav-item nav-item--dropdown">
+            <span class="nav-group-label">Projects</span>
+            <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-projects">
+              Projects <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="menu-projects">
+              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
+              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 AI Configuration Audit</a></li>
+              <li><a href="../projects/eu4-debugging.html">Project 03 — EU4 Mod Save-Load Crash Investigation</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../methodology/evaluation-method.html" aria-current="page">Method</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../about.html">About</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Method</span></li>
+        </ol>
+      </nav>
+
+      <header class="page-head">
+        <p class="eyebrow">Method</p>
+        <h1>Evaluation Method</h1>
+      </header>
+
+      <article class="prose">
+        <section aria-labelledby="how-i-evaluate">
+          <h2 id="how-i-evaluate">How I Evaluate AI Responses</h2>
+          <p>I evaluate AI responses based on the user's request, available context, and verifiable evidence.</p>
+          <p>My evaluation focuses on:</p>
+          <ul class="focus-list">
+            <li><strong>Accuracy</strong> — Are the claims factually correct?</li>
+            <li><strong>Context</strong> — Does the response correctly use the information provided by the user?</li>
+            <li><strong>Consistency</strong> — Does it contradict earlier information or its own statements?</li>
+            <li><strong>Helpfulness</strong> — Does it address the actual request?</li>
+            <li><strong>Clarity</strong> — Is the response understandable and well-structured?</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="issue-identification">
+          <h2 id="issue-identification">Issue Identification</h2>
+          <p>When I identify a problem, I focus on:</p>
+          <ul class="focus-list">
+            <li><strong>What went wrong:</strong> The specific incorrect or unsupported statement.</li>
+            <li><strong>Where it happened:</strong> The relevant sentence or section.</li>
+            <li><strong>Why it matters:</strong> Its impact on the answer.</li>
+            <li><strong>Evidence:</strong> The source or conversation context supporting the finding.</li>
+          </ul>
+          <p class="principle">I distinguish confirmed factual errors from unsupported claims. Different evaluators may reach different conclusions, and reasonable disagreements should be documented rather than automatically treated as mistakes.</p>
+        </section>
+
+        <section lang="zh-CN" aria-labelledby="method-zh">
+          <h2 id="method-zh">中文说明</h2>
+          <p class="zh">我根据用户需求、已有上下文和可核实的证据评估 AI 回答。</p>
+          <p class="zh">主要关注准确性、上下文使用、一致性、实用性和表达清晰度。</p>
+          <p class="zh">发现问题时，明确记录问题内容、发生位置、影响及证据。区分已确认的事实错误与缺乏依据的说法。</p>
+          <p class="zh">不同评估者可能有不同判断；只要有合理依据，就应该保留并记录分歧。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">AI Quality Evaluation Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../methodology/evaluation-method.html">Method</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

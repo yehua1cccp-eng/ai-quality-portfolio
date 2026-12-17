@@ -1,0 +1,123 @@
+# AI Quality Evaluation Portfolio
+
+个人静态作品集网站：**烨华 · AI Quality Analyst Portfolio**。英文为主、中文为辅，包含首页、About、评估方法页、3 个 AI 回答评估案例页和 3 个 QA 项目页。
+
+## 目录结构
+
+```text
+ai-quality-portfolio/
+├── index.html                          # 首页（Hero、Featured Work、QA Projects、Core Skills、About Me、Contact）
+├── about.html                          # About Me（English / 中文两部分）
+├── evaluation/
+│   ├── multi-turn-context.html         # Case 001 — Multi-turn Context Evaluation
+│   ├── answer-comparison.html          # Case 002 — Comparative Response Evaluation
+│   └── factual-verification.html       # Case 003 — Factual Verification
+├── projects/
+│   ├── game-qa.html                    # Project 01 — Game QA & Community Operations
+│   ├── mental-omega-audit.html         # Project 02 — Mental Omega 3.36 AI Configuration Audit
+│   └── eu4-debugging.html              # Project 03 — EU4 Mod Save-Load Crash Investigation
+├── methodology/
+│   └── evaluation-method.html          # Evaluation Method
+├── assets/
+│   ├── css/
+│   │   └── style.css                   # 共享样式（设计 token、响应式、无障碍）
+│   ├── js/
+│   │   └── main.js                     # 少量原生 JS：导航渐进增强
+│   └── images/
+│       └── favicon.svg                 # 自绘 "Q" monogram favicon
+└── README.md
+```
+
+共 13 个文件：9 个 HTML 页面 + 1 个样式表 + 1 个脚本 + 1 个 SVG 图标 + 本说明。
+
+## 页面清单与素材来源
+
+| 页面 | 文件 | 素材来源 |
+| --- | --- | --- |
+| 首页 | `index.html` | `../portfolio-source/首页.txt`（全部）；卡片使用的中文副名、项目编号取自 `测试.txt`、`案例.txt` 的案例名与项目名 |
+| About Me | `about.html` | `../portfolio-source/简介.txt`（全部） |
+| Evaluation Method | `methodology/evaluation-method.html` | `../portfolio-source/评估方法.txt`（全部） |
+| Case 001 — Multi-turn Context Evaluation | `evaluation/multi-turn-context.html` | `../portfolio-source/测试.txt` 的 Case 001 全部小节 |
+| Case 002 — Comparative Response Evaluation | `evaluation/answer-comparison.html` | `../portfolio-source/测试.txt` 的 Case 002 全部小节 |
+| Case 003 — Factual Verification | `evaluation/factual-verification.html` | `../portfolio-source/测试.txt` 的 Case 003 全部小节 |
+| Project 01 — Game QA & Community Operations | `projects/game-qa.html` | `../portfolio-source/案例.txt` 的 Project 01 全部内容 |
+| Project 02 — Mental Omega 3.36 AI Configuration Audit | `projects/mental-omega-audit.html` | `../portfolio-source/案例.txt` 的 Project 02 全部内容 |
+| Project 03 — EU4 Mod Save-Load Crash Investigation | `projects/eu4-debugging.html` | `../portfolio-source/案例.txt` 的 Project 03 全部内容 |
+| 样式 / 脚本 / 图标 | `assets/css/style.css`、`assets/js/main.js`、`assets/images/favicon.svg` | 自写界面代码与自绘 SVG，不含素材文案 |
+
+`../portfolio-source/` 是站点目录的上级目录，只作原文对照用，**不随站点目录发布**。
+
+## 技术说明
+
+- **纯静态**：HTML5 + 手写 CSS + 原生 JavaScript；无框架、无构建步骤、无 npm 依赖。
+- **无外部请求**：不加载 webfont、CDN、外链图片、统计或任何第三方资源；字体全部为系统字体栈。favicon 为本地自绘 SVG（"Q" monogram）。
+- **相对路径**：页面与资源链接的 `href` / `src` 均为相对路径（根页面直接引用，子目录页面用 `../` 或同目录文件名），可部署在 GitHub Pages 的项目子路径下；唯一例外是联系邮箱的 `mailto:` 链接。页面内锚点：`index.html#evaluation`、`#projects`、`#skills`、`#about`、`#contact`。
+- **导航渐进增强**：无 JS 时 CSS 默认展开全部导航（桌面下拉子项与移动端分组都直接可见、可用）。`main.js` 以 `defer` 加载，先给 `<html>` 加 `.js`，再启用：
+  - 桌面（> 860px）：Evaluation / Projects 为 `button[aria-expanded]` 点击式下拉，同一时间只开一个；点击外部或按 `Escape` 关闭（`Escape` 会把焦点交还触发按钮）。
+  - 移动端（≤ 860px）：`Menu` / `Close` 汉堡按钮（`aria-expanded`、`aria-controls="primary-nav"`）切换主导航面板；展开后 Evaluation 与 Projects 的子项平铺直接可见，无需二次点击。
+- **无障碍**：语义化 `header / nav / main / footer / section / article / aside`；每页唯一 `h1`；skip link；可见 `:focus-visible` 轮廓；当前页 `aria-current="page"`；装饰性符号 `aria-hidden="true"`；中文片段标注 `lang="zh-CN"`（整页 `lang="en"`）；尊重 `prefers-reduced-motion`（本来也无动画）。
+- **响应式**：`viewport` meta；在 360px、390px、768px、1024px、1440px 宽度下无横向溢出；卡片、对比卡、元信息 `dl`、分页导航在窄屏自动堆叠换行。
+
+## 本地预览
+
+任选其一：
+
+1. 直接双击 `index.html`，用浏览器打开（所有链接与锚点均为相对路径，可离线使用）。
+2. 或在站点根目录起一个静态服务器：
+
+   ```bash
+   cd ai-quality-portfolio
+   python -m http.server 8000
+   ```
+
+   然后访问 `http://localhost:8000/`。
+
+无需安装依赖或执行构建命令。
+
+## 部署到 GitHub Pages
+
+1. 在 GitHub 新建一个仓库（例如 `ai-quality-portfolio`）。
+2. 把 **本目录（`ai-quality-portfolio/`）里面的文件**推送到仓库 `main` 分支根目录——`index.html` 要在仓库根，而不是放在某个子文件夹里；上级的 `portfolio-source/` 不要推送。
+
+   ```bash
+   cd ai-quality-portfolio
+   git init
+   git add .
+   git commit -m "Add AI Quality Evaluation Portfolio site"
+   git branch -M main
+   git remote add origin https://github.com/<username>/<repo>.git
+   git push -u origin main
+   ```
+
+3. 打开仓库 **Settings → Pages → Build and deployment**，Source 选 **Deploy from a branch**，Branch 选 **main**、目录选 **/(root)**，点击 **Save**。
+4. 等待发布完成（通常几分钟；可在 Settings → Pages 或仓库 Actions 看状态）。
+5. 访问 `https://<username>.github.io/<repo>/`。
+   - 如果仓库名就是 `<username>.github.io`，站点直接在根路径 `https://<username>.github.io/`。
+   - 自定义域名是可选项：可在 Settings → Pages 的 Custom domain 里配置；不配置不影响访问上面的默认地址。
+
+## 待 Master 补充的材料
+
+- **联系邮箱（已填，无需补充）**：联系邮箱已填：yehua1cccp@gmail.com。位于 `index.html` 的 Contact 区（`id="contact"`），页面显示为可点击的 `mailto:` 链接；该处的旧联系邮箱注释已删除。其他页面与页脚没有放其他邮箱或联系方式。
+- **头像 / 截图 / 项目配图（可选）**：素材未提供，目前全站没有任何头像、截图或装饰插画。如以后需要，可放到 `assets/images/` 并在对应页面引用。
+- **可选 LinkedIn 等职业社交链接**：素材未提供账号，目前**一律没有添加、没有编造**任何社交链接。以后若 Master 提供真实地址并确认公开，可在页脚或 About 页补充。
+- **可选**：GitHub 用户名/仓库名（仅用于部署地址）。
+
+## 内容忠实声明
+
+- 页面文案**逐字来自五份原始 `.doc` 提取文本**：`首页.txt`、`简介.txt`、`评估方法.txt`、`测试.txt`、`案例.txt`。原始提取件位于上级目录 `portfolio-source/`，不随站点发布。仅做了 HTML 转义（如 `&amp;`）、换行、分节与列表结构处理。
+- 页面中新增的只有界面性 / 导航性文字（如 Skip to content、Menu、Close、View case、View project、Previous/Next case、Previous/Next project、All evaluation cases、All QA projects、Read more about me、View evaluation method、About me、面包屑 `Home / Evaluation / Projects / Method / About`、eyebrow、页脚站名与姓名等）。
+- **未新增**任何经历、工作成果、测试数据、评分数字、结论、客户名、公司名、学校、职位或社交账号；页面的联系邮箱是 Master 提供的真实地址 yehua1cccp@gmail.com（见上文 Contact 区说明）；未把个人项目写成商业经历；未声称有商业 AI 评估经验；未夸大编程能力。
+- **评估案例不含数字评分，也没有 rubric 的 7 个维度标签**——原文没有，所以站点没有添加任何分数或「Factual Error / Hallucination」式标签。评估方法页只使用 `评估方法.txt` 自己的 5 个关注点（Accuracy / Context / Consistency / Helpfulness / Clarity）和 Issue Identification 四项。
+- **Project 02** 角色保持 `Independent Project / AI-Assisted Configuration Analysis`；**Project 03** 角色保持 `QA Investigation / AI-Assisted Debugging`，不包装成商业工作；结果数字保持原文（324 TaskForce / 303 TeamType / 285 AITriggerTypes / 14,000 lines，网页中仅对原数字加粗着色，不改写句子）。
+- **EU4 案例**的 Note 用醒目琥珀色 callout 保留原句：`The investigation identified a likely cause. A confirmed final fix is not claimed.` 及中文 `本案例展示问题定位过程，不宣称已经独立完成最终修复。`
+- **Case 002 的分歧结论**原样保留：`The user recorded a tie, while the independent reviewer preferred Model A. The difference was preserved because the evaluators placed different weights on execution cost and task alignment.` 及中文 `用户记录的结论为平局，独立复核更倾向 A。双方对执行成本和任务适配性的权重不同，因此保留这一分歧。` 未改成任何一方获胜。
+- `测试.txt` 中三个案例的「中文说明：」按素材原样呈现：每个案例只有一条 Model A 概括和一条 Model B 概括（Case 002 的原文写作 `A：` / `B：`），**没有**拆成与英文逐条对应的多条。
+- Case 001 的评测结论在素材中是两段英文后跟一段中文，页面按素材顺序呈现，没有拆改中文原句。
+
+## 后续修改指南
+
+- **换联系邮箱**：当前联系邮箱已填：yehua1cccp@gmail.com。它是 `index.html` 的 `#contact` 区里的 `mailto:` 链接，形如 `<a href="mailto:yehua1cccp@gmail.com">yehua1cccp@gmail.com</a>`。以后若要更换，搜索 `id="contact"`，把该链接的 `href` 和链接文字同步改成新地址即可；不要改动其他文案。
+- **改文案**：每个页面的正文都是手写的静态 HTML，直接编辑对应文件即可。英文段落与中文段落分开：中文段落带 `lang="zh-CN"`（部分带 `class="zh"` 或 `zh-block`），请保留。改完可对照 `../portfolio-source/` 的原文核对；`EU4 Note`、`Case 002` 分歧结论、各案例的「中文说明：」请特别留意不要改写或合并。
+- **改样式**：所有页面共用 `assets/css/style.css`。顶部 `:root` 集中定义颜色（`--bg`、`--surface`、`--ink`、`--muted`、`--line`、`--accent`、`--accent-soft`、`--note-bg`、`--note-line` 等）、字体栈与宽度变量；改后刷新浏览器（必要时 Ctrl+F5 清缓存）。
+- **新增一个案例或项目**：复制最接近的页面作为模板，修改 `<title>`、`meta description`、面包屑、标题块正文与底部 Previous/Next 导航；同时补上 `index.html` 对应卡片、各页面 header 下拉菜单里的链接，以及相邻页面的前后导航。站点没有模板引擎或构建步骤，header / footer 是每页手写的重复片段，需要一起更新。
+- **调整导航交互**：只涉及 `assets/js/main.js` 与 `assets/css/style.css` 中以 `.js` 或 `.nav-` / `.dropdown-` 开头的规则；修改后请回归测试：桌面点击下拉、点击外部、`Escape`、键盘 Tab 焦点、移动端 Menu/Close 平铺导航，以及禁用 JS 时全部链接仍可见可用。
