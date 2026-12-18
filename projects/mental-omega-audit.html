@@ -4,11 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation | AI Quality Evaluation Portfolio</title>
-  <meta name="description" content="Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation. Independent Project. Deliverable: aimo2.ini — An additional INI configuration file based on AIMO. Reconstructed 9 factions and redesigned 214 AI combat formations.">
+  <meta name="description" content="Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation. Independent project delivering aimo2.ini (14,680 lines). AI-assisted configuration generation and human-led tactical design: reworked AI configurations for 9 factions and created 214 new main squads across seven of the nine reworked factions: US, EA, PF, RU, HQ, PC, and SC.">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/main.js" defer></script>
+  <style>
+    .tech-details {
+      margin-top: clamp(1.75rem, 3.8vw, 2.4rem);
+      padding-top: clamp(1.75rem, 3.8vw, 2.4rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .tech-details > summary {
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .tech-details > summary:hover,
+    .tech-details > summary:focus-visible {
+      color: var(--accent);
+    }
+
+    .tech-details > summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .tech-details[open] > summary {
+      margin-bottom: 1rem;
+    }
+
+    .tech-details > .subheading {
+      margin-top: 1.4rem;
+    }
+
+    .tech-details > .subheading:first-of-type {
+      margin-top: 0;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,117 +117,163 @@
       </header>
 
       <article class="prose">
-        <section lang="en" aria-labelledby="project-en">
-          <h2 id="project-en">English</h2>
-
-          <dl class="meta-grid">
-            <div class="meta-item">
-              <dt>Project Type:</dt>
-              <dd>Independent Project</dd>
-            </div>
-            <div class="meta-item">
-              <dt>Deliverable:</dt>
-              <dd><code>aimo2.ini</code> — An additional INI configuration file based on AIMO.</dd>
-            </div>
-          </dl>
-
-          <h3 class="subheading">Project Overview</h3>
-          <p>The original AI system had limited squad compositions, insufficient formation variety, and an excessive number of available teams, making it difficult for the AI to consistently select effective combat formations.</p>
-
-          <h3 class="subheading">Key Contributions</h3>
-
-          <p><strong>1. AI Formation Reconstruction</strong></p>
-          <ul class="bullet-list">
-            <li>Reconstructed <strong class="num">9</strong> factions across the Allies, Soviets, and Epsilon faction groups.</li>
-            <li>Redesigned <strong class="num">214</strong> AI combat formations covering land, air, naval, and base defense roles.</li>
-            <li>Established T1–T4 technology progression and corresponding unit deployment conditions.</li>
-            <li>Revised production logic involving barracks, war factories, radar, technology structures, and economy development.</li>
-          </ul>
-
-          <p><strong>2. Configuration Management &amp; Auditing</strong></p>
-          <ul class="bullet-list">
-            <li>Managed <strong class="num">324</strong> TaskForce entries, <strong class="num">303</strong> TeamType entries, and <strong class="num">285</strong> AITriggerTypes entries.</li>
-            <li>Audited configuration registration, references, technology conditions, and game-mode restrictions.</li>
-            <li>Removed <strong class="num">420+</strong> original AI triggers.</li>
-            <li>Reviewed over <strong class="num">14,000</strong> lines of INI configuration.</li>
-          </ul>
-
-          <p><strong>3. Automated Generation &amp; Validation</strong></p>
-          <ul class="bullet-list">
-            <li>Used Python to generate INI configurations from XLSX formation tables.</li>
-            <li>Established a three-stage Dry-run, Apply, and Verify workflow.</li>
-            <li>Applied assertions and static checks to validate configuration structures and references.</li>
-            <li>Conducted in-game testing and controlled comparisons to verify actual AI behavior.</li>
-          </ul>
-
-          <p><strong>4. Defect Investigation</strong></p>
-          <ul class="bullet-list">
-            <li>Identified issues including missing registrations, dangling references, and ID conflicts.</li>
-            <li>Documented and addressed <strong class="num">56</strong> configuration structure risks.</li>
-          </ul>
-
-          <h3 class="subheading">Project Outcome</h3>
-          <p>Delivered <code>aimo2.ini</code>, an additional AI configuration file designed to work with AIMO.</p>
-
-          <h3 class="subheading">Core Skills</h3>
-          <p>Complex Configuration Analysis, Rule Auditing, Python-Assisted Automation, Defect Investigation, Static Validation, and Dynamic Testing.</p>
+        <section id="project-overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">1. Project Overview <span lang="zh-CN">｜项目概览</span></h2>
+          <p>This project reworked the AI configurations of nine factions in Mental Omega 3.36 to address limitations in the original AI's squad composition and tactical variety.</p>
+          <p>The project combined AI-assisted configuration generation with human-led tactical design. AI generated initial formation proposals and assisted with configuration generation, while I defined design goals, reviewed and revised formations, and completed the final design and validation based on practical tactical requirements.</p>
+          <p class="zh" lang="zh-CN">本项目针对《心灵终结 3.36》原版 AI 编队构成单一、战术选择有限等问题，对九个阵营的 AI 配置进行了重构。</p>
+          <p class="zh" lang="zh-CN">项目采用 AI 辅助配置生成、人工主导战术设计的方式：AI 负责生成初始配队方案并辅助配置生成；本人负责制定设计目标、审查和调整配队方案，并根据实际战术需求完成最终设计与验证。</p>
         </section>
 
-        <section lang="zh-CN" aria-labelledby="project-zh">
-          <h2 id="project-zh">中文</h2>
-
-          <dl class="meta-grid">
-            <div class="meta-item">
-              <dt>项目类型：</dt>
-              <dd>独立项目</dd>
-            </div>
-            <div class="meta-item">
-              <dt>项目成果：</dt>
-              <dd><code>aimo2.ini</code>（基于 AIMO 的附加 INI 配置文件）</dd>
-            </div>
-          </dl>
-
-          <h3 class="subheading">项目背景</h3>
-          <p class="zh">原版 AI 编队存在构成单一、可用编队数量有限、小队数量过多等问题，导致 AI 难以稳定抽取高质量作战部队。</p>
-
-          <h3 class="subheading">主要工作</h3>
-
-          <p class="zh"><strong>1. AI 编队体系重构</strong></p>
-          <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>重构盟军、苏联、厄普西隆三个阵营体系下的 <strong class="num">9</strong> 个阵营。</li>
-            <li>重新设计 <strong class="num">214</strong> 支 AI 作战编队，覆盖陆军、空军、海军和基地防御。</li>
-            <li>建立 T1–T4 科技阶段及对应的部队生成条件。</li>
-            <li>调整兵营、重工、雷达、科技设施和经济发展之间的建造逻辑。</li>
+        <section id="project-results" aria-labelledby="results-heading">
+          <h2 id="results-heading">2. Project Results <span lang="zh-CN">｜项目成果</span></h2>
+          <ul class="bullet-list">
+            <li>Reworked AI configurations for nine factions: US, PF, EA, LC, CN, RU, PC, HQ, and SC.</li>
+            <li>Created 214 new main squads across seven of the nine reworked factions: US, EA, PF, RU, HQ, PC, and SC.</li>
+            <li>Delivered <code>aimo2.ini</code>, containing 14,680 lines of configuration.</li>
+            <li>Integrated the additional AI configuration through an include reference in <code>aimo.ini</code>.</li>
           </ul>
-
-          <p class="zh"><strong>2. 配置管理与审计</strong></p>
           <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>管理 <strong class="num">324</strong> 个 TaskForce、<strong class="num">303</strong> 个 TeamType 和 <strong class="num">285</strong> 条 AITriggerTypes。</li>
-            <li>处理配置注册、引用关系、科技条件及游戏模式启用条件。</li>
-            <li>清理 <strong class="num">420+</strong> 条原版 AI 触发器。</li>
-            <li>对 <strong class="num">14,000+</strong> 行 INI 配置进行结构检查。</li>
+            <li>重构九个阵营的 AI 配置：US、PF、EA、LC、CN、RU、PC、HQ、SC。</li>
+            <li>在九个已重构阵营中，七个阵营新建了 214 支主队：US、EA、PF、RU、HQ、PC、SC。</li>
+            <li>核心交付文件 <code>aimo2.ini</code> 共 14,680 行。</li>
+            <li>通过 <code>aimo.ini</code> 中的配置引用加载新增 AI 配置。</li>
           </ul>
-
-          <p class="zh"><strong>3. 自动化生成与验证</strong></p>
-          <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>使用 Python 根据 XLSX 配队表生成 INI 配置。</li>
-            <li>建立 Dry-run、Apply、Verify 三阶段流程。</li>
-            <li>使用断言检查和静态审计验证配置结构及引用关系。</li>
-            <li>通过游戏内测试和对照实验验证实际 AI 行为。</li>
-          </ul>
-
-          <p class="zh"><strong>4. 缺陷调查</strong></p>
-          <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>定位配置注册缺失、悬空引用及编号冲突等问题。</li>
-            <li>记录并处理 <strong class="num">56</strong> 处配置结构风险。</li>
-          </ul>
-
-          <h3 class="subheading">项目成果</h3>
-          <p class="zh">交付 <code>aimo2.ini</code>，作为基于 AIMO 的独立附加 AI 配置文件。</p>
-
-          <h3 class="subheading">核心能力</h3>
-          <p class="zh">复杂配置分析、规则审查、Python 辅助自动化、缺陷调查、静态验证与动态测试。</p>
         </section>
+
+        <section id="my-contributions" aria-labelledby="contributions-heading">
+          <h2 id="contributions-heading">3. My Contributions <span lang="zh-CN">｜我的工作</span></h2>
+          <ul class="bullet-list">
+            <li>Defined tactical objectives and formation strategies for each faction.</li>
+            <li>Reviewed AI-generated formation proposals and adjusted unit composition and counts.</li>
+            <li>Replaced entire squad compositions or removed squads that did not meet design goals or tactical requirements.</li>
+            <li>Modified squad behavior scripts to align in-game behavior with tactical roles.</li>
+            <li>Reviewed AI-assisted configurations and finalized the tactical designs.</li>
+          </ul>
+          <p>The AI coding assistant wrote and ran the configuration generators, validators, and audit scripts. I defined requirements, guided the work, reviewed the actual configurations, and made the final decisions.</p>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>制定各阵营的战术设计目标与编队方向。</li>
+            <li>审查 AI 生成的初始配队方案，调整单位构成和数量。</li>
+            <li>根据战术需求，整体替换不符合设计目标的队伍编制，或删除不符合设计目标的队伍。</li>
+            <li>修改队伍行为脚本，使实际行为与战术定位一致。</li>
+            <li>审查 AI 辅助生成的配置，并负责最终方案定稿。</li>
+          </ul>
+          <p class="zh" lang="zh-CN">AI 编码助手负责编写并运行配置生成器、校验器和审计脚本；本人负责提出需求、指导工作方向、审查实际配置并作出最终决策。</p>
+        </section>
+
+        <section id="quality-validation" aria-labelledby="validation-heading">
+          <h2 id="validation-heading">4. Quality Validation <span lang="zh-CN">｜质量验证</span></h2>
+          <p>The project combined static configuration checks with in-game testing.</p>
+          <ul class="bullet-list">
+            <li><strong>Static validation:</strong> Checked configuration structures, registrations, references, trigger conditions, and file consistency.</li>
+            <li><strong>In-game testing:</strong> All nine reworked factions underwent in-game testing.</li>
+            <li><strong>Issue resolution:</strong> All issues identified during in-game testing were corrected and regression-tested.</li>
+            <li><strong>Completion criteria:</strong> A faction's configuration was considered complete only after all issues identified during in-game testing had been corrected and verified through regression testing.</li>
+          </ul>
+          <p>Static configuration checks and in-game testing were conducted separately and served different purposes.</p>
+          <p class="zh" lang="zh-CN">项目采用静态配置检查与游戏内测试相结合的方式。</p>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li><strong>静态检查：</strong>检查配置结构、注册关系、引用依赖、触发条件及文件一致性。</li>
+            <li><strong>游戏内测试：</strong>九个重构阵营均经过实际游戏测试。</li>
+            <li><strong>问题处理：</strong>游戏内测试中发现的问题均已修正，并经过回归验证。</li>
+            <li><strong>完成标准：</strong>确认游戏内测试中发现的问题均已修正并通过回归验证后，才将对应阵营的配置视为完成。</li>
+          </ul>
+          <p class="zh" lang="zh-CN">静态检查与游戏内测试分别开展，互不替代。</p>
+        </section>
+
+        <section id="scope-limitations" aria-labelledby="limitations-heading">
+          <h2 id="limitations-heading">5. Scope &amp; Limitations <span lang="zh-CN">｜项目范围与限制</span></h2>
+          <ul class="bullet-list">
+            <li>The three Foehn factions (Guild1, Guild2, and Guild3) were not reworked.</li>
+            <li>A static audit of <code>aimo.ini</code> and <code>aimo2.ini</code> identified 56 structural override risks involving original configuration definitions. These risks remain unfixed and are documented as known pending items.</li>
+            <li>Some squads may not generate normally when certain game options are disabled.</li>
+            <li>The actual appearance timing and related behavior of some high-cost squads have not been fully verified.</li>
+            <li>The project retains known and accepted design debt.</li>
+          </ul>
+          <p>The 56 structural override risks involving original configuration definitions come from static audit and are documented separately from issues identified during in-game testing, which were corrected and verified through regression testing. The static-audit risks remain unfixed and are not presented as corrected or resolved.</p>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>焚风三家（Guild1、Guild2、Guild3）未进行重构。</li>
+            <li>对 <code>aimo.ini</code> 和 <code>aimo2.ini</code> 进行静态审计后，识别出 56 处涉及原版配置定义的结构性覆盖风险；这些风险尚未修复，仍作为已知待处理事项记录。</li>
+            <li>部分队伍在特定游戏选项关闭时可能无法正常生成。</li>
+            <li>部分高成本队伍的实际出场时间及相关行为尚未充分验证。</li>
+            <li>项目保留了已知且接受的设计债。</li>
+          </ul>
+          <p class="zh" lang="zh-CN">上述 56 处涉及原版配置定义的结构性覆盖风险来自静态审计，与游戏内测试中发现并已修正、经回归验证的问题分别记录；这些静态审计风险尚未修复，不表述为已修复或已解决。</p>
+        </section>
+
+        <details class="tech-details" id="technical-details">
+          <summary>Technical Details &amp; Statistics <span lang="zh-CN">｜技术细节与统计</span></summary>
+
+          <h3 class="subheading">Squad Statistics <span lang="zh-CN">｜主队统计</span></h3>
+          <ul class="bullet-list">
+            <li>214 new main squads were created across seven of the nine reworked factions: US 26 + EA 31 + PF 31 + RU 30 + HQ 31 + PC 33 + SC 32 = 214.</li>
+            <li>This count covers only the new main squads of those seven factions. It excludes the 8 EP shared squads, the 23 naval squads, and additions for CN and LC. It is not the total number of all land, air, and naval formations in the project.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>九个已重构阵营中的七个阵营共新建 214 支主队：US 26 + EA 31 + PF 31 + RU 30 + HQ 31 + PC 33 + SC 32 = 214。</li>
+            <li>该口径仅统计这七个阵营的新建主队，不含 EP 共享队 8 支、海军队 23 支以及 CN、LC 的新增内容，不是项目全部陆、空、海编队的总数。</li>
+          </ul>
+
+          <h3 class="subheading">Configuration Statistics <span lang="zh-CN">｜配置统计</span></h3>
+          <ul class="bullet-list">
+            <li>New TaskForce definition sections: 324. New TeamType definition sections: 303.</li>
+            <li>The final <code>aimo2.ini</code> contains 360 TaskForce definition sections (324 new + 36 overriding original definitions) and 326 TeamType definition sections (303 new + 23 overriding original definitions).</li>
+            <li>New AITriggerTypes IDs: 285, of which 14 were finally disabled and 271 are finally enabled. Original AITrigger IDs overridden: 788, of which 756 were finally disabled.</li>
+            <li>The figure 420 is the sum of closure lists across seven batches, not a repository-wide deduplicated count.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>新建 TaskForce 定义段 324 个；新建 TeamType 定义段 303 个。</li>
+            <li>最终 <code>aimo2.ini</code> 包含 360 个 TaskForce 定义段（324 个新建 + 36 个覆盖原版定义段）和 326 个 TeamType 定义段（303 个新建 + 23 个覆盖原版定义段）。</li>
+            <li>新建 AITriggerTypes ID 285 个，其中 14 条最终关闭、271 条最终启用；原版 AITrigger ID 被覆盖 788 个，其中 756 个最终关闭。</li>
+            <li>420 是七个批次关闭清单的合计，不是全库去重统计。</li>
+          </ul>
+
+          <h3 class="subheading">Audit Findings <span lang="zh-CN">｜审计发现</span></h3>
+          <ul class="bullet-list">
+            <li>A static audit of <code>aimo.ini</code> and <code>aimo2.ini</code> identified 56 structural override risks involving original configuration definitions: 36 overridden original TaskForce definition sections and 20 overridden original TeamType definition sections whose TaskForce pointer was changed. These risks are associated with 77 trigger entries, of which 28 are active on Hard difficulty. The 56 risks remain unfixed and are recorded as known pending items.</li>
+            <li>The counts 56, 77, and 28 use different bases and do not imply a one-to-one relationship.</li>
+            <li>Separately, two missing registrations for newly created TeamTypes were added (IDs 2053 and 2054), and an SMAMM registration ID conflict was corrected from 369 to 372. These corrections are separate from the 56 risks above and do not change their status.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>通过对 <code>aimo.ini</code> 和 <code>aimo2.ini</code> 进行静态审计，识别出 56 处涉及原版配置定义的结构性覆盖风险：36 个被覆盖的原版 TaskForce 定义段，以及 20 个被覆盖且修改了 TaskForce 指向的原版 TeamType 定义段。相关风险涉及 77 条触发器，其中困难档现役相关触发器 28 条。这 56 处风险尚未修复，仍作为已知待处理事项记录。</li>
+            <li>56、77、28 是不同统计口径，不暗示风险与触发器存在一对一关系。</li>
+            <li>另行修复了两处新建 TeamType 注册缺失（补充注册编号 2053、2054），以及 SMAMM 注册编号冲突（由 369 调整为 372）。这些修复与上述 56 处覆盖风险相互独立，不改变其状态。</li>
+          </ul>
+
+          <h3 class="subheading">Automation &amp; Validation <span lang="zh-CN">｜自动化与验证</span></h3>
+          <ul class="bullet-list">
+            <li>Static generators, validators, and audit scripts were written and run by the AI coding assistant. I defined checking objectives, specified requirements, guided the direction of work, manually reviewed actual configurations, and made final decisions. I did not independently write or run these scripts, nor did I review every individual PASS/FAIL result.</li>
+            <li>Static checks covered file encoding, CRLF and byte consistency; uniqueness and continuity of registration IDs; definition-to-registration relationships; TT → TF → Script references; unit registration and Owner; trigger fields, OwnerHouse, Side, and ConditionObject; comparators, difficulty bits, and enabled counts; airfield aircraft mixing; selected numeric relationships; and structural override risks involving original configuration definitions.</li>
+            <li>The explicit Dry-run → Apply → Verify workflow was used only for some later batches. Assertion counts varied by batch; it was not a uniform process across all factions, and no fixed 16–17 checks per faction are claimed.</li>
+            <li>All nine reworked factions underwent in-game testing. All issues identified during in-game testing were corrected and regression-tested. A faction's configuration was considered complete only after those issues had been corrected and verified through regression testing.</li>
+            <li>These statements describe each faction's configuration as a whole. They do not assert individual testing of every one of the 214 new main squads, exhaustive coverage of every possible scenario, completed T1–T4 stage-by-stage testing, or controlled comparison experiments.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>静态校验用的生成器、校验器和审计脚本由 AI 编码助手编写并运行；本人确定检查目标、提出要求、指导工作方向、人工审查实际配置并作出最终决策。这些脚本并非由本人独立编写或运行，也未逐条审核所有 PASS/FAIL 结果。</li>
+            <li>静态检查覆盖：文件编码、CRLF 与字节一致性；注册编号唯一性与连续性；定义段与注册关系；TT → TF → Script 引用关系；单位注册与 Owner；触发器字段、OwnerHouse、Side、ConditionObject；比较符、难度位与启用数量；机场混编；部分数值关系；以及涉及原版配置定义的结构性覆盖风险。</li>
+            <li>显式 Dry-run → Apply → Verify 流程只用于部分后期批次；各批次断言数量不统一，不是所有阵营统一执行的固定流程，也不存在每阵营固定 16–17 项检查。</li>
+            <li>九个重构阵营均经过游戏内测试；游戏内测试中发现的问题均已修正，并经过回归验证；确认这些问题均已修正并通过回归验证后，才将对应阵营的配置视为完成。</li>
+            <li>上述表述以各阵营配置整体为口径，不声称 214 支新建主队全部逐支独立测试，不声称覆盖所有可能情形，也不声称完成完整 T1–T4 分阶段测试或受控对照实验。</li>
+          </ul>
+
+          <h3 class="subheading">Implementation Details <span lang="zh-CN">｜实现细节</span></h3>
+          <ul class="bullet-list">
+            <li>The core deliverable is <code>aimo2.ini</code>: the final file contains 14,680 lines and 434,079 bytes. The “14,000+” figure refers only to this file.</li>
+            <li><code>aimo.ini</code> loads the additional layer through its <code>[#include]</code> section at the end of the file, using the entry <code>1=aimo2.ini</code> (a relative filename). The actual section header and key-value entry are on separate lines: <code>[#include]</code><br><code>1=aimo2.ini</code></li>
+            <li>Selected companion changes were also made in <code>rules2.ini</code>. <code>rules2.ini</code> is a mixed file spanning multiple projects, so the entire file is not attributable to this project.</li>
+            <li>Configuration-level changes organized AI deployment stages based on barracks/war factories, radar, advanced technology structures, and economy buildings, with corresponding trigger conditions and weights. AI build counts were adjusted for only a small number of buildings; the game engine's production logic was not rewritten.</li>
+            <li>Known option dependencies: squads relying on Stolen Tech units may not generate normally when the Stolen Tech option is disabled; naval squads may not generate normally when Naval Combat is disabled.</li>
+            <li>The actual appearance timing and related behavior of some high-cost squads have not been fully verified. The project retains known and accepted design debt.</li>
+          </ul>
+          <ul class="bullet-list zh-list" lang="zh-CN">
+            <li>核心交付为 <code>aimo2.ini</code>：最终文件共 14,680 行、434,079 字节；“14,000+”仅指该文件。</li>
+            <li><code>aimo.ini</code> 通过文件末尾的 <code>[#include]</code> 段加载该附加层，使用条目 <code>1=aimo2.ini</code>（相对文件名）。实际文件中 section 头与键值分属两行：<code>[#include]</code><br><code>1=aimo2.ini</code></li>
+            <li>另对 <code>rules2.ini</code> 完成了部分配套修改；<code>rules2.ini</code> 是多项目共用的混合文件，不能将整个文件归属于本项目。</li>
+            <li>配置层按兵营／重工、雷达、高科技和经济建筑划分 AI 出兵阶段，并设置相应的触发条件与权重；仅对少数建筑调整了 AI 建造数量，未重写游戏引擎生产逻辑。</li>
+            <li>已知选项依赖：依赖 Stolen Tech 渗透单位的队伍，在 Stolen Tech 选项关闭时可能无法正常生成；Naval Combat 选项关闭时，海军队伍可能无法正常生成。</li>
+            <li>部分高成本队伍的实际出场时间及相关行为尚未充分验证；项目保留已知并接受的设计债。</li>
+          </ul>
+        </details>
       </article>
 
       <nav class="pager" aria-label="Project navigation">
