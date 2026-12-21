@@ -85,76 +85,76 @@
           <h3 class="subheading">调查结论摘要</h3>
           <ul>
             <li><strong>问题：</strong>EU4 在 30+ MOD 环境下，部分存档可正常运行，却在重新加载时崩溃。</li>
-            <li><strong>初步定位：</strong>游戏中每两年建立一个存档，再按时间顺序逐个读档测试，通过读取结果缩小崩溃出现的时间区间。</li>
-            <li><strong>定位：</strong>调查最终锁定至 REB 国家相关的 <code>genoa_bank.99</code> 事件，其每 30 天重复调度的 <code>delayed_event</code> 导致 <code>from</code> 引用链持续嵌套累积。</li>
+            <li><strong>排查方法：</strong>每推进两年建立一个存档，再按时间顺序逐个读档测试，根据读取结果缩小故障出现的时间区间。</li>
+            <li><strong>根因：</strong>问题最终定位到 REB 国家相关的 <code>genoa_bank.99</code> 事件。该事件每 30 天重复调度 <code>delayed_event</code>，使 <code>from</code> 引用链不断嵌套并逐渐累积。</li>
             <li><strong>验证：</strong>约 1,830 层时存档仍可读取，约 1,840 层时发生崩溃；移除对应延迟事件后，原存档恢复读取。</li>
             <li><strong>个人职责：</strong>制定调查目标与排查方向，审核 39 个 Python 分析脚本的输出，并通过存档对照实验验证结论。</li>
           </ul>
 
           <h3 class="subheading">项目背景</h3>
           <p class="zh">在涉及 30 多个 MOD 的游戏环境中，发现游戏运行正常，但部分存档在重新加载时发生崩溃。</p>
-          <p class="zh">问题具有延迟性：游戏运行期间没有明显异常，但存档中的数据和事件引用关系可能持续累积，最终导致读档崩溃。</p>
+          <p class="zh">问题具有延迟性：游戏运行期间没有明显异常，但存档中的事件引用链会随着游戏进程不断增长，最终导致读档崩溃。</p>
 
           <h3 class="subheading">调查时间线</h3>
           <ol class="investigation-timeline" lang="zh-CN">
             <li class="timeline-step">
-              <h4 class="step-title">按时间间隔建立存档，定位崩溃区间</h4>
-              <p><strong>排查方法：</strong>游戏过程中每推进两年建立一个阶段性存档，再按时间顺序逐个读档，检查是否发生崩溃。</p>
-              <p><strong>调查目的：</strong>通过对比不同时间点存档的读取结果，逐步缩小故障开始出现的时间区间，为后续存档数据分析提供范围。</p>
+              <h4 class="step-title">定期存档，缩小故障出现区间</h4>
+              <p><strong>排查方法：</strong>每推进两年建立一个阶段性存档，再按时间顺序逐个读档，检查存档是否会导致崩溃。</p>
+              <p><strong>调查目的：</strong>比较不同时间点存档的读取结果，逐步确定故障从哪个时间段开始出现，为后续分析存档数据缩小范围。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">MOD 与外部机制排查</h4>
               <p><strong>排查对象：</strong>国力可视化、战役可视化、Harmony、附庸类型、<code>can_ally</code>。</p>
               <p><strong>调查目的：</strong>排查新增 MOD 机制和外部机制是否与读档崩溃有关。</p>
-              <p><strong>得到的结果：</strong>本阶段未确认致因；调查继续转向存档变量。</p>
+              <p><strong>得到的结果：</strong>本阶段未能找到崩溃原因，随后转向存档变量排查。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">存档变量排查</h4>
               <p><strong>排查对象：</strong><code>dev_points</code>、儒教的融合天主教事件、天朝的天命改革系统、天朝的诏书系统、基建理念、<code>mv</code>、<code>flags</code>、银行变量。</p>
               <p><strong>调查目的：</strong>检查这些存档变量是否与读档崩溃有关。</p>
-              <p><strong>得到的结果：</strong>本阶段未确认致因；调查继续转向游戏玩法。</p>
+              <p><strong>得到的结果：</strong>本阶段未能找到崩溃原因，随后转向游戏玩法排查。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">游戏玩法排查</h4>
-              <p><strong>排查对象：</strong>肢解国家 MOD、四条来自 MOD 的夺取地图和约、割让省份、奇观、宗教同盟、海军霸权、65 个省份易主、利玛窦事件。</p>
+              <p><strong>排查对象：</strong>肢解国家 MOD、4 条由 MOD 添加的夺取地图和约、割让省份、奇观、宗教同盟、海军霸权、65 个省份的归属变更，以及利玛窦事件。</p>
               <p><strong>调查目的：</strong>排查这些游戏玩法因素是否与读档崩溃有关。</p>
-              <p><strong>得到的结果：</strong>本阶段未确认致因；调查继续转向建筑。</p>
+              <p><strong>得到的结果：</strong>本阶段未能找到崩溃原因，随后转向建筑数据排查。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">建筑排查</h4>
-              <p><strong>排查对象：</strong>存档中的建筑数据——大规模回滚 9,867 条建筑记录（涉及 48 种建筑 key、2,404 个省份）；清零两种后期出现的建筑 key：<code>stock_exchange</code>（1 条）和 <code>glorious_monument</code>（3 条）；另做折半对照，删除前 24 种建筑 key 的 3,999 条记录。</p>
+              <p><strong>排查对象：</strong>存档中的建筑数据。测试包括：回滚 9,867 条建筑记录（涉及 48 种建筑 key、2,404 个省份）；清除两种后期出现的建筑 key 对应记录，即 <code>stock_exchange</code>（1 条）和 <code>glorious_monument</code>（3 条）；以及折半测试，删除前 24 种建筑 key 对应的 3,999 条记录。</p>
               <p><strong>调查目的：</strong>检查建筑数据是否与读档崩溃有关。</p>
-              <p><strong>得到的结果：</strong>回滚测试档仍然崩溃；本阶段未确认致因，调查继续进入存档数据块替换实验。</p>
+              <p><strong>得到的结果：</strong>回滚后的测试存档仍然崩溃，说明本阶段的建筑数据处理未能排除故障。随后转入存档数据块替换实验。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">存档数据块替换实验</h4>
               <p><strong>排查对象：</strong>外交模块、省份地块、国家 ID。</p>
-              <p><strong>调查目的：</strong>通过替换存档中的数据块，确定与读取失败相关的数据范围。</p>
-              <p><strong>得到的结果：</strong>替换外交模块和省份地块未消除问题；使用旧存档中的国家 ID 数据后，读档恢复正常。</p>
+              <p><strong>调查目的：</strong>替换存档中的不同数据块，判断哪些数据与读档失败有关。</p>
+              <p><strong>得到的结果：</strong>替换外交模块或省份地块都未能解决问题；换入旧存档中的国家 ID 数据后，存档可以正常读取。</p>
             </li>
             <li class="timeline-step">
-              <h4 class="step-title">国家范围缩小</h4>
-              <p><strong>排查对象：</strong>候选国家范围。</p>
-              <p><strong>调查目的：</strong>逐步缩小需检查的国家范围，以定位与故障相关的国家数据。</p>
-              <p><strong>得到的结果：</strong>范围按 1557 → 577 → 187 → 30 → REB 逐步缩小，最终锁定至 REB 国家相关数据。</p>
+              <h4 class="step-title">逐步缩小待排查国家范围</h4>
+              <p><strong>排查对象：</strong>存档中需要进一步检查的国家。</p>
+              <p><strong>调查目的：</strong>逐步减少需要检查的国家数量，定位与故障相关的国家数据。</p>
+              <p><strong>得到的结果：</strong>待排查范围从 1557 个国家逐步缩小至 577 个、187 个、30 个，最终锁定到 REB 国家相关数据。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">根因定位</h4>
               <p><strong>排查对象：</strong>REB 的 <code>genoa_bank.99</code> 事件、其每 30 天重复的 <code>delayed_event</code> 调度，以及 <code>from</code> 引用链。</p>
               <p><strong>调查目的：</strong>追踪延迟事件的触发与引用关系，查明引用链增长的机制。</p>
-              <p><strong>得到的结果：</strong>定位到 REB 的 <code>genoa_bank.99</code>：每 30 天重复 <code>delayed_event</code>，<code>from</code> 引用链持续嵌套并随游戏时间累积；游戏运行期间未必立即崩溃，但累积的引用链最终导致读档崩溃。</p>
+              <p><strong>得到的结果：</strong>根因位于 REB 的 <code>genoa_bank.99</code> 事件：该事件每 30 天重复调度 <code>delayed_event</code>，使 <code>from</code> 引用链不断嵌套，并随着游戏时间持续增长。游戏过程中不一定立即出现异常，但累积的引用链最终会导致读档崩溃。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">结果验证</h4>
               <p><strong>排查对象：</strong>约 1830 层与约 1840 层引用链对应的存档，以及删除对应延迟事件后的读取结果。</p>
-              <p><strong>调查目的：</strong>验证引用链累积与读档过程之间的关联，并检查删除对应事件后的读取表现。</p>
-              <p><strong>得到的结果：</strong>约 1830 层时存档仍可读取，约 1840 层时发生崩溃；删除对应延迟事件后，原存档恢复读取。</p>
+              <p><strong>调查目的：</strong>验证引用链累积是否会导致读档崩溃，并检查删除对应延迟事件后存档能否正常读取。</p>
+              <p><strong>得到的结果：</strong>引用链约为 1,830 层时，存档仍可正常读取；增至约 1,840 层时，读档发生崩溃。删除对应延迟事件后，原存档恢复正常读取。</p>
             </li>
           </ol>
 
           <h3 class="subheading">核心调查难点与应对</h3>
-          <p class="zh"><strong>核心难点：</strong>EU4 战役从 1444 年开始，问题到约 1600 年才出现，跨越约 156 年游戏时间。要重新推进到故障出现的阶段，往往需要数小时甚至数天，导致每次复现和验证的成本都很高。更困难的是，游戏运行期间没有明显异常，无法仅凭最终的读档崩溃判断此前漫长进程中究竟发生了什么。</p>
-          <p class="zh"><strong>应对方法：</strong>将漫长的游戏进程拆分为可检查的时间节点：每推进两年建立一个存档，再按时间顺序逐个读档测试。通过不同时间点存档的读取结果，逐步缩小故障开始出现的区间，再结合存档数据对比继续定位。</p>
+          <p class="zh"><strong>核心难点：</strong>EU4 战役始于 1444 年，问题直到约 1600 年才出现，前后相隔约 156 年游戏时间。若要重新推进到故障出现的阶段，往往需要数小时甚至数天，因此复现和验证的成本很高。更棘手的是，游戏运行期间没有明显异常，单凭最后出现的读档崩溃，很难判断此前漫长的游戏进程中究竟发生了什么。</p>
+          <p class="zh"><strong>应对方法：</strong>把漫长的游戏进程拆分成一组可检查的时间节点：每推进两年建立一个存档，再按时间顺序逐个读档。比较各存档的读取结果，逐步缩小故障开始出现的时间范围，再结合存档数据对比继续定位。</p>
 
           <h3 class="subheading">国家范围缩小流程</h3>
           <p class="zh"><strong>候选国家范围：</strong></p>
@@ -165,20 +165,20 @@
             <li><span class="scope-value">30</span></li>
             <li><span class="scope-value">REB</span></li>
           </ol>
-          <p class="zh">最终将调查范围锁定至 REB 国家相关数据。</p>
+          <p class="zh">最终，调查范围缩小到 REB 国家相关数据。</p>
 
           <h3 class="subheading">事件机制</h3>
-          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → 每 30 天重复 <code>delayed_event</code> → <code>from</code> 引用链持续嵌套 → 引用链随游戏时间累积 → 导致读档崩溃。</p></div>
+          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → 每 30 天重复调度 <code>delayed_event</code> → <code>from</code> 引用链不断嵌套 → 引用链随游戏时间增长 → 最终导致读档崩溃。</p></div>
 
           <h3 class="subheading">调查结果</h3>
-          <p class="zh">定位到 <code>genoa_bank.99</code> 中持续累积的 <code>from</code> 引用链问题。</p>
-          <p class="zh">该案例展示了通过存档对比、范围缩小、假设排除和对照实验调查复杂 MOD 环境下隐蔽故障的过程。</p>
+          <p class="zh">最终确认，问题出在 <code>genoa_bank.99</code> 事件中不断增长的 <code>from</code> 引用链。</p>
+          <p class="zh">这个案例展示了如何通过存档对比、逐步缩小排查范围、排除假设和开展对照实验，定位复杂 MOD 环境中不易发现的故障。</p>
 
           <h3 class="subheading">协作说明</h3>
-          <p class="zh">我负责确定调查目标、提出分析要求、指导调查方向，并审核 DeepSeek 生成和运行的 39 个 Python 分析脚本的输出。我检查了各项分析任务是否成功完成，并结合存档数据与对照实验验证调查结论。AI（DeepSeek Harness）提供了崩溃 dump 分析及引用链机制的技术解释。</p>
+          <p class="zh">我负责确定调查目标、提出分析要求并指导排查方向，同时审查 AI（DeepSeek Harness）生成并执行的 39 个 Python 分析脚本的输出。我会检查各项分析任务是否按要求完成，并结合存档数据和对照实验验证调查结论。AI（DeepSeek Harness）还提供了崩溃 dump 分析，以及对引用链机制的技术解释。</p>
 
           <h3 class="subheading">项目边界</h3>
-          <p class="zh">本案例记录的是故障定位与验证过程，不将问题定位等同于完整的 MOD 修复或正式版本发布。</p>
+          <p class="zh">本案例记录的是故障调查和验证过程，不代表已经完成 MOD 的全面修复，也不代表发布了正式补丁。</p>
 
           <h3 class="subheading">核心能力</h3>
           <p class="zh">根因调查、存档文件分析、假设验证、缺陷隔离、回归测试、AI 辅助分析。</p>
@@ -209,62 +209,62 @@
           <ol class="investigation-timeline">
             <li class="timeline-step">
               <h4 class="step-title">Periodic Saves to Narrow Down the Crash Window</h4>
-              <p><strong>Method:</strong> Create a checkpoint save every two in-game years, then reload the saves one by one in chronological order and check whether each load crashes.</p>
-              <p><strong>Purpose:</strong> Compare the loading results across different points in the campaign to narrow down when the failure first appears, providing a more focused range for subsequent save-data analysis.</p>
+              <p><strong>Method:</strong> Create a checkpoint save every two in-game years. Then reload the saves in chronological order to identify the point at which loading begins to fail.</p>
+              <p><strong>Purpose:</strong> Compare loading results at different campaign dates to narrow down when the failure first appears and focus the subsequent save-data investigation.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">MOD &amp; External Mechanics Investigation</h4>
               <p><strong>Object:</strong> National power visualization, campaign visualization, Harmony, subject types, and <code>can_ally</code>.</p>
               <p><strong>Purpose:</strong> To examine whether the added mod mechanics or external mechanics were related to the save-loading crash.</p>
-              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to save variables.</p>
+              <p><strong>Result:</strong> No cause was identified at this stage, so the investigation moved on to save variables.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">Save Variable Investigation</h4>
               <p><strong>Object:</strong> <code>dev_points</code>, the Confucianism–Catholic integration event, the Celestial Empire's Mandate reform system, the Celestial Empire's edict system, infrastructure ideas, <code>mv</code>, <code>flags</code>, and bank variables.</p>
               <p><strong>Purpose:</strong> To check whether these save variables were related to the save-loading crash.</p>
-              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to gameplay.</p>
+              <p><strong>Result:</strong> No cause was identified at this stage, so the investigation moved on to gameplay-related factors.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">Gameplay Investigation</h4>
-              <p><strong>Object:</strong> the Nation Dismantling MOD, four map-seizure treaties from MODs, province cession, monuments, religious leagues, naval hegemony, the transfer of 65 provinces, and the Matteo Ricci event.</p>
+              <p><strong>Object:</strong> the Nation Dismantling MOD, four map-seizure casus belli added by mods, province cessions, monuments, religious leagues, naval hegemony, changes in ownership of 65 provinces, and the Matteo Ricci event.</p>
               <p><strong>Purpose:</strong> To investigate whether these gameplay factors were related to the save-loading crash.</p>
-              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to buildings.</p>
+              <p><strong>Result:</strong> No cause was identified at this stage, so the investigation moved on to building data.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">Building Investigation</h4>
-              <p><strong>Object:</strong> Building data in the saves — a large-scale rollback of 9,867 building entries across 48 building keys in 2,404 provinces; clearing two building keys that appeared later: <code>stock_exchange</code> (1 entry) and <code>glorious_monument</code> (3 entries); and a half-scope comparison removing 3,999 entries from the first 24 building keys.</p>
+              <p><strong>Object:</strong> Building data in the saves. The tests included rolling back 9,867 building entries across 48 building keys and 2,404 provinces; clearing the entries associated with two later-appearing building keys, <code>stock_exchange</code> (1 entry) and <code>glorious_monument</code> (3 entries); and a half-scope test that removed 3,999 entries from the first 24 building keys.</p>
               <p><strong>Purpose:</strong> To check whether building data was related to the save-loading crash.</p>
-              <p><strong>Result:</strong> The rollback saves still crashed; no cause was confirmed at this stage, and the investigation moved on to save data block replacement experiments.</p>
+              <p><strong>Result:</strong> The rollback test saves still crashed, so the building-data changes did not eliminate the issue. The investigation then moved on to save data block replacement experiments.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">Save Data Block Replacement Experiments</h4>
               <p><strong>Object:</strong> diplomacy module, province tiles, and country IDs.</p>
-              <p><strong>Purpose:</strong> To isolate the save data associated with the loading failure by replacing data blocks.</p>
-              <p><strong>Result:</strong> Replacing the diplomacy module or province tiles did not eliminate the problem. Using country ID data from an older save restored normal loading.</p>
+              <p><strong>Purpose:</strong> Replace different data blocks to determine which parts of the save were associated with the loading failure.</p>
+              <p><strong>Result:</strong> Replacing the diplomacy module or province tiles did not resolve the issue. Loading worked normally after the country ID data from an older save was used.</p>
             </li>
             <li class="timeline-step">
-              <h4 class="step-title">Country Scope Reduction</h4>
-              <p><strong>Object:</strong> Candidate country scope.</p>
-              <p><strong>Purpose:</strong> To progressively narrow the set of countries under investigation.</p>
-              <p><strong>Result:</strong> The scope was reduced from 1557 → 577 → 187 → 30 → REB, ultimately focusing the investigation on data associated with the REB country tag.</p>
+              <h4 class="step-title">Progressively Narrowing the Country Scope</h4>
+              <p><strong>Object:</strong> The countries remaining under investigation.</p>
+              <p><strong>Purpose:</strong> Reduce the number of countries under investigation to identify the country data associated with the failure.</p>
+              <p><strong>Result:</strong> The candidate set was reduced from 1,557 to 577, then 187 and 30, before the investigation was narrowed to data associated with the REB country tag.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">Root Cause Identification</h4>
               <p><strong>Object:</strong> REB's <code>genoa_bank.99</code> event, its repeated <code>delayed_event</code> scheduling at 30-day intervals, and its <code>from</code> reference chain.</p>
-              <p><strong>Purpose:</strong> To trace the delayed event's triggering and reference relationships and identify how the reference chain grew.</p>
-              <p><strong>Result:</strong> Root cause located in REB's <code>genoa_bank.99</code>: the event repeats <code>delayed_event</code> every 30 days, and its <code>from</code> reference chain continuously nests and grows over game time. The issue may not crash the game immediately during play, but the accumulated reference chain eventually affects save loading.</p>
+              <p><strong>Purpose:</strong> Trace how the delayed event was triggered and how its references were linked, in order to determine why the reference chain kept growing.</p>
+              <p><strong>Result:</strong> The root cause was traced to REB's <code>genoa_bank.99</code> event. It schedules <code>delayed_event</code> every 30 days, causing the <code>from</code> reference chain to become increasingly nested and grow over time. The game may continue running without an immediate crash, but the accumulated chain eventually causes save loading to fail.</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">Verification</h4>
               <p><strong>Object:</strong> Saves with reference chains of approximately 1,830 and 1,840 levels, and loading results after removing the corresponding delayed event.</p>
-              <p><strong>Purpose:</strong> To verify the relationship between reference-chain accumulation and save-loading behavior, and to check loading after removing the corresponding event.</p>
-              <p><strong>Result:</strong> At approximately 1,830 levels, the save could still be loaded; at approximately 1,840 levels, a crash occurred. After the corresponding delayed event was removed, the original save loaded successfully again.</p>
+              <p><strong>Purpose:</strong> Verify whether reference-chain accumulation caused the save-loading crash, and test whether the save could be loaded after the corresponding delayed event was removed.</p>
+              <p><strong>Result:</strong> The save still loaded with a reference chain of approximately 1,830 levels, but crashed at approximately 1,840 levels. After the corresponding delayed event was removed, the original save loaded successfully again.</p>
             </li>
           </ol>
 
           <h3 class="subheading">Key Investigation Challenge &amp; Approach</h3>
-          <p><strong>Key challenge:</strong> An EU4 campaign starts in 1444, but the issue did not appear until around 1600 — approximately 156 in-game years later. Reaching the failure point again could take hours or even days, making each reproduction and verification cycle costly. More importantly, there were no obvious symptoms during gameplay, so the final loading crash alone did not reveal what had happened over that long period.</p>
-          <p><strong>Approach:</strong> Break the long campaign into inspectable checkpoints: create a save every two in-game years, then reload the saves one by one in chronological order. Compare the loading results to narrow down when the failure first appeared, and use save-data comparisons to continue the investigation.</p>
+          <p><strong>Key challenge:</strong> An EU4 campaign starts in 1444, but the issue did not appear until around 1600, approximately 156 in-game years later. Reaching that point again could take hours or even days, making reproduction and verification expensive. More importantly, gameplay showed no obvious symptoms, so the eventual save-loading crash alone did not reveal what had happened during the long campaign.</p>
+          <p><strong>Approach:</strong> Divide the long campaign into checkpoints that can be inspected. Create a save every two in-game years, then reload the saves in chronological order. Compare the results to narrow down when the failure first appeared, and continue the investigation through save-data comparisons.</p>
 
           <h3 class="subheading">Country Scope Reduction Flow</h3>
           <p><strong>Candidate country scope:</strong></p>
@@ -275,20 +275,20 @@
             <li><span class="scope-value">30</span></li>
             <li><span class="scope-value">REB</span></li>
           </ol>
-          <p>Narrowed the investigation to data associated with the REB country tag.</p>
+          <p>The investigation was ultimately narrowed to data associated with the REB country tag.</p>
 
           <h3 class="subheading">Event Mechanism</h3>
-          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → <code>delayed_event</code> every 30 days → <code>from</code> reference chain continuously nests → the reference chain accumulates over game time → save loading is affected.</p></div>
+          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → <code>delayed_event</code> scheduled every 30 days → the <code>from</code> reference chain grows through repeated nesting → the chain accumulates over game time → save loading eventually fails.</p></div>
 
           <h3 class="subheading">Investigation Outcome</h3>
-          <p>Identified the continuously accumulating <code>from</code> reference chain associated with <code>genoa_bank.99</code>.</p>
-          <p>This case demonstrates a structured approach to investigating hidden defects in complex modded environments through save-file comparison, scope reduction, hypothesis elimination, and controlled testing.</p>
+          <p>The investigation identified the continuously growing <code>from</code> reference chain associated with <code>genoa_bank.99</code>.</p>
+          <p>This case demonstrates how save-file comparisons, progressive scope reduction, hypothesis elimination, and controlled tests can be used to investigate hard-to-find defects in complex modded environments.</p>
 
           <h3 class="subheading">Collaboration</h3>
-          <p>I defined the investigation objectives, specified analysis requirements, guided the investigation, and reviewed the outputs of 39 Python analysis scripts generated and executed by DeepSeek. I checked whether the analysis tasks were completed successfully and validated the findings against save data and controlled experiments. AI (DeepSeek Harness) provided crash dump analysis and technical interpretation of the reference-chain mechanism.</p>
+          <p>I defined the investigation objectives, specified the analysis requirements, and guided the investigation. I also reviewed the outputs of 39 Python analysis scripts generated and run by AI (DeepSeek Harness), checked whether each analysis task had been completed as required, and validated the findings against save data and controlled experiments. AI (DeepSeek Harness) also provided crash dump analysis and a technical explanation of the reference-chain mechanism.</p>
 
           <h3 class="subheading">Scope &amp; Limitations</h3>
-          <p>This case documents defect investigation and verification. It does not claim a complete mod fix or an officially released patch.</p>
+          <p>This case documents the investigation and verification process only. It does not claim that the mod was fully fixed or that an official patch was released.</p>
 
           <h3 class="subheading">Core Skills</h3>
           <p>Root Cause Investigation, Save File Analysis, Hypothesis Testing, Defect Isolation, Regression Testing, and AI-Assisted Analysis.</p>
