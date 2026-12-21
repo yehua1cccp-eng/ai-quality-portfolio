@@ -85,6 +85,7 @@
           <h3 class="subheading">调查结论摘要</h3>
           <ul>
             <li><strong>问题：</strong>EU4 在 30+ MOD 环境下，部分存档可正常运行，却在重新加载时崩溃。</li>
+            <li><strong>初步定位：</strong>游戏中每两年建立一个存档，再按时间顺序逐个读档测试，通过读取结果缩小崩溃出现的时间区间。</li>
             <li><strong>定位：</strong>调查最终锁定至 REB 国家相关的 <code>genoa_bank.99</code> 事件，其每 30 天重复调度的 <code>delayed_event</code> 导致 <code>from</code> 引用链持续嵌套累积。</li>
             <li><strong>验证：</strong>约 1,830 层时存档仍可读取，约 1,840 层时发生崩溃；移除对应延迟事件后，原存档恢复读取。</li>
             <li><strong>个人职责：</strong>制定调查目标与排查方向，审核 39 个 Python 分析脚本的输出，并通过存档对照实验验证结论。</li>
@@ -96,6 +97,11 @@
 
           <h3 class="subheading">调查时间线</h3>
           <ol class="investigation-timeline" lang="zh-CN">
+            <li class="timeline-step">
+              <h4 class="step-title">按时间间隔建立存档，定位崩溃区间</h4>
+              <p><strong>排查方法：</strong>游戏过程中每推进两年建立一个阶段性存档，再按时间顺序逐个读档，检查是否发生崩溃。</p>
+              <p><strong>调查目的：</strong>通过对比不同时间点存档的读取结果，逐步缩小故障开始出现的时间区间，为后续存档数据分析提供范围。</p>
+            </li>
             <li class="timeline-step">
               <h4 class="step-title">MOD 与外部机制排查</h4>
               <p><strong>排查对象：</strong>国力可视化、战役可视化、Harmony、附庸类型、<code>can_ally</code>。</p>
@@ -197,6 +203,11 @@
 
           <h3 class="subheading">Investigation Timeline</h3>
           <ol class="investigation-timeline">
+            <li class="timeline-step">
+              <h4 class="step-title">Periodic Saves to Narrow Down the Crash Window</h4>
+              <p><strong>Method:</strong> Create a checkpoint save every two in-game years, then reload the saves one by one in chronological order and check whether each load crashes.</p>
+              <p><strong>Purpose:</strong> Compare the loading results across different points in the campaign to narrow down when the failure first appears, providing a more focused range for subsequent save-data analysis.</p>
+            </li>
             <li class="timeline-step">
               <h4 class="step-title">MOD &amp; External Mechanics Investigation</h4>
               <p><strong>Object:</strong> National power visualization, campaign visualization, Harmony, subject types, and <code>can_ally</code>.</p>
