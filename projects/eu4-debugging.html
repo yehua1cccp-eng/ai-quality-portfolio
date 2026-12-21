@@ -152,6 +152,10 @@
             </li>
           </ol>
 
+          <h3 class="subheading">核心调查难点与应对</h3>
+          <p class="zh"><strong>核心难点：</strong>EU4 战役从 1444 年开始，问题到约 1600 年才出现，跨越约 156 年游戏时间。要重新推进到故障出现的阶段，往往需要数小时甚至数天，导致每次复现和验证的成本都很高。更困难的是，游戏运行期间没有明显异常，无法仅凭最终的读档崩溃判断此前漫长进程中究竟发生了什么。</p>
+          <p class="zh"><strong>应对方法：</strong>将漫长的游戏进程拆分为可检查的时间节点：每推进两年建立一个存档，再按时间顺序逐个读档测试。通过不同时间点存档的读取结果，逐步缩小故障开始出现的区间，再结合存档数据对比继续定位。</p>
+
           <h3 class="subheading">国家范围缩小流程</h3>
           <p class="zh"><strong>候选国家范围：</strong></p>
           <ol class="scope-flow" aria-label="候选国家范围：1557 → 577 → 187 → 30 → REB">
@@ -257,6 +261,10 @@
               <p><strong>Result:</strong> At approximately 1,830 levels, the save could still be loaded; at approximately 1,840 levels, a crash occurred. After the corresponding delayed event was removed, the original save loaded successfully again.</p>
             </li>
           </ol>
+
+          <h3 class="subheading">Key Investigation Challenge &amp; Approach</h3>
+          <p><strong>Key challenge:</strong> An EU4 campaign starts in 1444, but the issue did not appear until around 1600 — approximately 156 in-game years later. Reaching the failure point again could take hours or even days, making each reproduction and verification cycle costly. More importantly, there were no obvious symptoms during gameplay, so the final loading crash alone did not reveal what had happened over that long period.</p>
+          <p><strong>Approach:</strong> Break the long campaign into inspectable checkpoints: create a save every two in-game years, then reload the saves one by one in chronological order. Compare the loading results to narrow down when the failure first appeared, and use save-data comparisons to continue the investigation.</p>
 
           <h3 class="subheading">Country Scope Reduction Flow</h3>
           <p><strong>Candidate country scope:</strong></p>
