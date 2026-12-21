@@ -88,7 +88,7 @@
             <li><strong>排查方法：</strong>每推进两年建立一个存档，再按时间顺序逐个读档测试，根据读取结果缩小故障出现的时间区间。</li>
             <li><strong>根因：</strong>问题最终定位到 REB 国家相关的 <code>genoa_bank.99</code> 事件。该事件每 30 天重复调度 <code>delayed_event</code>，使 <code>from</code> 引用链不断嵌套并逐渐累积。</li>
             <li><strong>验证：</strong>约 1,830 层时存档仍可读取，约 1,840 层时发生崩溃；移除对应延迟事件后，原存档恢复读取。</li>
-            <li><strong>个人职责：</strong>制定调查目标与排查方向，审核 39 个 Python 分析脚本的输出，并通过存档对照实验验证结论。</li>
+            <li><strong>个人职责：</strong>制定调查目标与排查方向，审查 AI（DeepSeek Harness）生成并执行的 39 个 Python 分析脚本的输出，并通过存档数据和对照实验验证结论。</li>
           </ul>
 
           <h3 class="subheading">项目背景</h3>
@@ -267,8 +267,8 @@
           <p><strong>Approach:</strong> Divide the long campaign into checkpoints that can be inspected. Create a save every two in-game years, then reload the saves in chronological order. Compare the results to narrow down when the failure first appeared, and continue the investigation through save-data comparisons.</p>
 
           <h3 class="subheading">Country Scope Reduction Flow</h3>
-          <p><strong>Candidate country scope:</strong></p>
-          <ol class="scope-flow" aria-label="Candidate country scope: 1557 to 577 to 187 to 30 to REB">
+          <p><strong>Countries under investigation:</strong></p>
+          <ol class="scope-flow" aria-label="Countries under investigation: 1,557 to 577 to 187 to 30 to REB">
             <li><span class="scope-value">1557</span></li>
             <li><span class="scope-value">577</span></li>
             <li><span class="scope-value">187</span></li>
