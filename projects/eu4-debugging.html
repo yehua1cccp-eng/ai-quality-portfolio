@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Europa Universalis IV — Mod Save Loading Crash Investigation | Game QA &amp; Quality Analysis Portfolio</title>
-  <meta name="description" content="Independent defect investigation: a delayed save-loading crash in a 30+ mod EU4 environment. Follows the investigation from MOD and external mechanics checks to genoa_bank.99 and its accumulating from reference chain.">
+  <title>Europa Universalis IV — Mod Save Loading Crash Investigation</title>｜游戏质量保障作品集</title>
+  <meta name="description" content="Europa Universalis IV 多 MOD 环境存档加载崩溃调查，记录调查过程、事件引用链分析与验证边界。">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -17,43 +17,43 @@
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true">Q</span>
-        <span class="brand-text">Game QA Portfolio</span>
+        <span class="brand-text">游戏 QA 作品集</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true">≡</span>
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label">菜单 Menu</span>
       </button>
-      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <nav class="site-nav" id="primary-nav" aria-label="主导航 Primary">
         <ul class="nav-list">
           <li class="nav-item">
-            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../index.html">首页</a>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">AI-Assisted Analysis</span>
+            <span class="nav-group-label">AI 辅助分析</span>
             <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-evaluation">
-              AI-Assisted Analysis <span class="caret" aria-hidden="true">▾</span>
+              AI 辅助分析 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-evaluation">
-              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
-              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/multi-turn-context.html">案例 001 — 多轮上下文评测</a></li>
+              <li><a href="../evaluation/answer-comparison.html">案例 002 — AI 回答对比评测</a></li>
               </ul>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">QA Projects</span>
+            <span class="nav-group-label">QA 项目</span>
             <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-projects">
-              QA Projects <span class="caret" aria-hidden="true">▾</span>
+              QA 项目 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-projects">
-              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
-              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</a></li>
-              <li><a href="../projects/eu4-debugging.html" aria-current="page">Project 03 — Europa Universalis IV — Mod Save Loading Crash Investigation</a></li>
+              <li><a href="../projects/game-qa.html">项目 01 — 游戏测试与社区运营</a></li>
+              <li><a href="../projects/mental-omega-audit.html">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</a></li>
+              <li><a href="../projects/eu4-debugging.html" aria-current="page">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</a></li>
             </ul>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../methodology/evaluation-method.html">Methodology</a>
+            <a class="nav-link" href="../methodology/evaluation-method.html">评估方法</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../about.html">About</a>
+            <a class="nav-link" href="../about.html">关于我</a>
           </li>
         </ul>
       </nav>
@@ -62,9 +62,9 @@
 
   <main id="main" class="page" tabindex="-1">
     <div class="container container--narrow">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <nav class="breadcrumbs" aria-label="页面路径">
         <ol>
-          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html">首页</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="../index.html#projects">Projects</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Project 03</span></li>
         </ol>
@@ -72,115 +72,13 @@
 
       <header class="page-head">
         <p class="eyebrow">Root Cause Investigation <span aria-hidden="true">·</span> <span lang="zh-CN">根因调查</span></p>
-        <h1>Europa Universalis IV — Mod Save Loading Crash Investigation</h1>
+        <h1>Europa Universalis IV — MOD 存档加载崩溃调查</h1>
         <p class="page-subtitle keep-cjk" lang="zh-CN">Europa Universalis IV — MOD 存档加载崩溃调查</p>
       </header>
 
       <article class="prose">
-        <section lang="en" aria-labelledby="project-en">
-          <h2 id="project-en">English</h2>
-
-          <dl class="meta-grid meta-grid--eu4">
-            <div class="meta-item">
-              <dt>Project Type:</dt>
-              <dd>Independent Defect Investigation</dd>
-            </div>
-            <div class="meta-item">
-              <dt>Investigation Period:</dt>
-              <dd>November 30 – December 15, 2026</dd>
-            </div>
-            <div class="meta-item">
-              <dt>Test Environment:</dt>
-              <dd>EU4 / 30+ Mods</dd>
-            </div>
-          </dl>
-
-          <h3 class="subheading">Project Overview</h3>
-          <p>A save-loading crash was identified in a game environment involving more than 30 mods. The game could run normally, but certain saves crashed when reloaded.</p>
-          <p>The issue was delayed: no obvious failure occurred during normal gameplay, while accumulated event references in the save data eventually affected the loading process.</p>
-
-          <h3 class="subheading">Investigation Timeline</h3>
-          <ol class="investigation-timeline">
-            <li class="timeline-step">
-              <h4 class="step-title">MOD &amp; External Mechanics Investigation</h4>
-              <p><strong>Object:</strong> National power visualization, campaign visualization, Harmony, subject types, and <code>can_ally</code>.</p>
-              <p><strong>Purpose:</strong> To examine whether the added mod mechanics or external mechanics were related to the save-loading crash.</p>
-              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to save variables.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Save Variable Investigation</h4>
-              <p><strong>Object:</strong> <code>dev_points</code>, Catholic integration, Mandate reforms, imperial edicts, infrastructure ideas, <code>mv</code>, <code>flags</code>, and bank variables.</p>
-              <p><strong>Purpose:</strong> To check whether these save variables were related to the save-loading crash.</p>
-              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to gameplay.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Gameplay Investigation</h4>
-              <p><strong>Object:</strong> Youzihua (柚子化), the four map-seizure treaties, province cession, monuments, religious leagues, naval hegemony, the transfer of 65 provinces, and Matteo Ricci.</p>
-              <p><strong>Purpose:</strong> To investigate whether these gameplay factors were related to the save-loading crash.</p>
-              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to buildings.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Building Investigation</h4>
-              <p><strong>Object:</strong> Building data in the saves — a large-scale rollback of 9,867 building entries across 48 building keys in 2,404 provinces; clearing two building keys that appeared later: <code>stock_exchange</code> (1 entry) and <code>glorious_monument</code> (3 entries); and a half-scope comparison removing 3,999 entries from the first 24 building keys.</p>
-              <p><strong>Purpose:</strong> To check whether building data was related to the save-loading crash.</p>
-              <p><strong>Result:</strong> The rollback saves still crashed; no cause was confirmed at this stage, and the investigation moved on to save data block replacement experiments.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Save Data Block Replacement Experiments</h4>
-              <p><strong>Object:</strong> Diplomacy block, province block, and country block.</p>
-              <p><strong>Purpose:</strong> To isolate the save data associated with the loading failure by replacing data blocks.</p>
-              <p><strong>Result:</strong> Replacing the diplomacy block or the province block did not eliminate the problem. Using the country block from an older save restored normal loading.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Country Scope Reduction</h4>
-              <p><strong>Object:</strong> Candidate country scope.</p>
-              <p><strong>Purpose:</strong> To progressively narrow the set of countries under investigation.</p>
-              <p><strong>Result:</strong> The scope was reduced from 1557 → 577 → 187 → 30 → REB, ultimately focusing the investigation on data associated with the REB country tag.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Root Cause Identification</h4>
-              <p><strong>Object:</strong> REB's <code>genoa_bank.99</code> event, its repeated <code>delayed_event</code> scheduling at 30-day intervals, and its <code>from</code> reference chain.</p>
-              <p><strong>Purpose:</strong> To trace the delayed event's triggering and reference relationships and identify how the reference chain grew.</p>
-              <p><strong>Result:</strong> Root cause located in REB's <code>genoa_bank.99</code>: the event repeats <code>delayed_event</code> every 30 days, and its <code>from</code> reference chain continuously nests and grows over game time. The issue may not crash the game immediately during play, but the accumulated reference chain eventually affects save loading.</p>
-            </li>
-            <li class="timeline-step">
-              <h4 class="step-title">Verification</h4>
-              <p><strong>Object:</strong> Saves with reference chains of approximately 1,830 and 1,840 levels, and loading results after removing the corresponding delayed event.</p>
-              <p><strong>Purpose:</strong> To verify the relationship between reference-chain accumulation and save-loading behavior, and to check loading after removing the corresponding event.</p>
-              <p><strong>Result:</strong> At approximately 1,830 levels, the save could still be loaded; at approximately 1,840 levels, a crash occurred. After the corresponding delayed event was removed, the original save loaded successfully again.</p>
-            </li>
-          </ol>
-
-          <h3 class="subheading">Country Scope Reduction Flow</h3>
-          <p><strong>Candidate country scope:</strong></p>
-          <ol class="scope-flow" aria-label="Candidate country scope: 1557 to 577 to 187 to 30 to REB">
-            <li><span class="scope-value">1557</span></li>
-            <li><span class="scope-value">577</span></li>
-            <li><span class="scope-value">187</span></li>
-            <li><span class="scope-value">30</span></li>
-            <li><span class="scope-value">REB</span></li>
-          </ol>
-          <p>Narrowed the investigation to data associated with the REB country tag.</p>
-
-          <h3 class="subheading">Event Mechanism</h3>
-          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → <code>delayed_event</code> every 30 days → <code>from</code> reference chain continuously nests → the reference chain accumulates over game time → save loading is affected.</p></div>
-
-          <h3 class="subheading">Investigation Outcome</h3>
-          <p>Identified the continuously accumulating <code>from</code> reference chain associated with <code>genoa_bank.99</code>.</p>
-          <p>This case demonstrates a structured approach to investigating hidden defects in complex modded environments through save-file comparison, scope reduction, hypothesis elimination, and controlled testing.</p>
-
-          <h3 class="subheading">Collaboration</h3>
-          <p>I defined the investigation objectives, specified analysis requirements, guided the investigation, and reviewed the outputs of 39 Python analysis scripts generated and executed by DeepSeek. I checked whether the analysis tasks were completed successfully and validated the findings against save data and controlled experiments. AI (DeepSeek Harness) provided crash dump analysis and technical interpretation of the reference-chain mechanism.</p>
-
-          <h3 class="subheading">Scope &amp; Limitations</h3>
-          <p>This case documents defect investigation and verification. It does not claim a complete mod fix or an officially released patch.</p>
-
-          <h3 class="subheading">Core Skills</h3>
-          <p>Root Cause Investigation, Save File Analysis, Hypothesis Testing, Defect Isolation, Regression Testing, and AI-Assisted Analysis.</p>
-        </section>
-
-        <section lang="zh-CN" aria-labelledby="project-zh">
-          <h2 id="project-zh">中文</h2>
+<section lang="zh-CN" aria-labelledby="project-zh">
+          <h2 id="project-zh">中文版本</h2>
 
           <dl class="meta-grid meta-grid--eu4">
             <div class="meta-item">
@@ -280,18 +178,118 @@
           <h3 class="subheading">核心能力</h3>
           <p class="zh">Root Cause Investigation、Save File Analysis、Hypothesis Testing、Defect Isolation、Regression Testing、AI-Assisted Analysis。</p>
         </section>
-      </article>
+<section lang="en" aria-labelledby="project-en">
+          <h2 id="project-en">英文版本（English Version）</h2>
 
-      <nav class="pager" aria-label="Project navigation">
+          <dl class="meta-grid meta-grid--eu4">
+            <div class="meta-item">
+              <dt>Project Type:</dt>
+              <dd>Independent Defect Investigation</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Investigation Period:</dt>
+              <dd>November 30 – December 15, 2026</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Test Environment:</dt>
+              <dd>EU4 / 30+ Mods</dd>
+            </div>
+          </dl>
+
+          <h3 class="subheading">Project Overview</h3>
+          <p>A save-loading crash was identified in a game environment involving more than 30 mods. The game could run normally, but certain saves crashed when reloaded.</p>
+          <p>The issue was delayed: no obvious failure occurred during normal gameplay, while accumulated event references in the save data eventually affected the loading process.</p>
+
+          <h3 class="subheading">Investigation Timeline</h3>
+          <ol class="investigation-timeline">
+            <li class="timeline-step">
+              <h4 class="step-title">MOD &amp; External Mechanics Investigation</h4>
+              <p><strong>Object:</strong> National power visualization, campaign visualization, Harmony, subject types, and <code>can_ally</code>.</p>
+              <p><strong>Purpose:</strong> To examine whether the added mod mechanics or external mechanics were related to the save-loading crash.</p>
+              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to save variables.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Save Variable Investigation</h4>
+              <p><strong>Object:</strong> <code>dev_points</code>, Catholic integration, Mandate reforms, imperial edicts, infrastructure ideas, <code>mv</code>, <code>flags</code>, and bank variables.</p>
+              <p><strong>Purpose:</strong> To check whether these save variables were related to the save-loading crash.</p>
+              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to gameplay.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Gameplay Investigation</h4>
+              <p><strong>Object:</strong> Youzihua (柚子化), the four map-seizure treaties, province cession, monuments, religious leagues, naval hegemony, the transfer of 65 provinces, and Matteo Ricci.</p>
+              <p><strong>Purpose:</strong> To investigate whether these gameplay factors were related to the save-loading crash.</p>
+              <p><strong>Result:</strong> No cause was confirmed at this stage; the investigation moved on to buildings.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Building Investigation</h4>
+              <p><strong>Object:</strong> Building data in the saves — a large-scale rollback of 9,867 building entries across 48 building keys in 2,404 provinces; clearing two building keys that appeared later: <code>stock_exchange</code> (1 entry) and <code>glorious_monument</code> (3 entries); and a half-scope comparison removing 3,999 entries from the first 24 building keys.</p>
+              <p><strong>Purpose:</strong> To check whether building data was related to the save-loading crash.</p>
+              <p><strong>Result:</strong> The rollback saves still crashed; no cause was confirmed at this stage, and the investigation moved on to save data block replacement experiments.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Save Data Block Replacement Experiments</h4>
+              <p><strong>Object:</strong> Diplomacy block, province block, and country block.</p>
+              <p><strong>Purpose:</strong> To isolate the save data associated with the loading failure by replacing data blocks.</p>
+              <p><strong>Result:</strong> Replacing the diplomacy block or the province block did not eliminate the problem. Using the country block from an older save restored normal loading.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Country Scope Reduction</h4>
+              <p><strong>Object:</strong> Candidate country scope.</p>
+              <p><strong>Purpose:</strong> To progressively narrow the set of countries under investigation.</p>
+              <p><strong>Result:</strong> The scope was reduced from 1557 → 577 → 187 → 30 → REB, ultimately focusing the investigation on data associated with the REB country tag.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Root Cause Identification</h4>
+              <p><strong>Object:</strong> REB's <code>genoa_bank.99</code> event, its repeated <code>delayed_event</code> scheduling at 30-day intervals, and its <code>from</code> reference chain.</p>
+              <p><strong>Purpose:</strong> To trace the delayed event's triggering and reference relationships and identify how the reference chain grew.</p>
+              <p><strong>Result:</strong> Root cause located in REB's <code>genoa_bank.99</code>: the event repeats <code>delayed_event</code> every 30 days, and its <code>from</code> reference chain continuously nests and grows over game time. The issue may not crash the game immediately during play, but the accumulated reference chain eventually affects save loading.</p>
+            </li>
+            <li class="timeline-step">
+              <h4 class="step-title">Verification</h4>
+              <p><strong>Object:</strong> Saves with reference chains of approximately 1,830 and 1,840 levels, and loading results after removing the corresponding delayed event.</p>
+              <p><strong>Purpose:</strong> To verify the relationship between reference-chain accumulation and save-loading behavior, and to check loading after removing the corresponding event.</p>
+              <p><strong>Result:</strong> At approximately 1,830 levels, the save could still be loaded; at approximately 1,840 levels, a crash occurred. After the corresponding delayed event was removed, the original save loaded successfully again.</p>
+            </li>
+          </ol>
+
+          <h3 class="subheading">Country Scope Reduction Flow</h3>
+          <p><strong>Candidate country scope:</strong></p>
+          <ol class="scope-flow" aria-label="Candidate country scope: 1557 to 577 to 187 to 30 to REB">
+            <li><span class="scope-value">1557</span></li>
+            <li><span class="scope-value">577</span></li>
+            <li><span class="scope-value">187</span></li>
+            <li><span class="scope-value">30</span></li>
+            <li><span class="scope-value">REB</span></li>
+          </ol>
+          <p>Narrowed the investigation to data associated with the REB country tag.</p>
+
+          <h3 class="subheading">Event Mechanism</h3>
+          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → <code>delayed_event</code> every 30 days → <code>from</code> reference chain continuously nests → the reference chain accumulates over game time → save loading is affected.</p></div>
+
+          <h3 class="subheading">Investigation Outcome</h3>
+          <p>Identified the continuously accumulating <code>from</code> reference chain associated with <code>genoa_bank.99</code>.</p>
+          <p>This case demonstrates a structured approach to investigating hidden defects in complex modded environments through save-file comparison, scope reduction, hypothesis elimination, and controlled testing.</p>
+
+          <h3 class="subheading">Collaboration</h3>
+          <p>I defined the investigation objectives, specified analysis requirements, guided the investigation, and reviewed the outputs of 39 Python analysis scripts generated and executed by DeepSeek. I checked whether the analysis tasks were completed successfully and validated the findings against save data and controlled experiments. AI (DeepSeek Harness) provided crash dump analysis and technical interpretation of the reference-chain mechanism.</p>
+
+          <h3 class="subheading">Scope &amp; Limitations</h3>
+          <p>This case documents defect investigation and verification. It does not claim a complete mod fix or an officially released patch.</p>
+
+          <h3 class="subheading">Core Skills</h3>
+          <p>Root Cause Investigation, Save File Analysis, Hypothesis Testing, Defect Isolation, Regression Testing, and AI-Assisted Analysis.</p>
+        </section></article>
+
+      <nav class="pager" aria-label="项目导航">
         <ul class="pager-list">
           <li class="pager-prev">
             <a class="pager-link" href="mental-omega-audit.html">
-              <span class="pager-label">Previous project</span>
-              <span class="pager-title">Project 02 — Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</span>
+              <span class="pager-label">上一个项目</span>
+              <span class="pager-title">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</span>
             </a>
           </li>
           <li class="pager-all">
-            <a class="pager-all-link" href="../index.html#projects">All QA projects</a>
+            <a class="pager-all-link" href="../index.html#projects">全部 QA 项目</a>
           </li>
         </ul>
       </nav>
@@ -301,11 +299,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-title">Game QA &amp; Quality Analysis Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
-      <nav class="footer-nav" aria-label="Footer">
+      <nav class="footer-nav" aria-label="页脚导航">
         <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../methodology/evaluation-method.html">Methodology</a></li>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../about.html">关于我</a></li>
+          <li><a href="../methodology/evaluation-method.html">评估方法</a></li>
         </ul>
       </nav>
     </div>
