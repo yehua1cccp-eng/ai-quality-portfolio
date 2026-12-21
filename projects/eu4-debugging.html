@@ -98,11 +98,6 @@
           <h3 class="subheading">调查时间线</h3>
           <ol class="investigation-timeline" lang="zh-CN">
             <li class="timeline-step">
-              <h4 class="step-title">定期存档，缩小故障出现区间</h4>
-              <p><strong>排查方法：</strong>每推进两年建立一个阶段性存档，再按时间顺序逐个读档，检查存档是否会导致崩溃。</p>
-              <p><strong>调查目的：</strong>比较不同时间点存档的读取结果，逐步确定故障从哪个时间段开始出现，为后续分析存档数据缩小范围。</p>
-            </li>
-            <li class="timeline-step">
               <h4 class="step-title">MOD 与外部机制排查</h4>
               <p><strong>排查对象：</strong>国力可视化、战役可视化、Harmony、附庸类型、<code>can_ally</code>。</p>
               <p><strong>调查目的：</strong>排查新增 MOD 机制和外部机制是否与读档崩溃有关。</p>
@@ -207,11 +202,6 @@
 
           <h3 class="subheading">Investigation Timeline</h3>
           <ol class="investigation-timeline">
-            <li class="timeline-step">
-              <h4 class="step-title">Periodic Saves to Narrow Down the Crash Window</h4>
-              <p><strong>Method:</strong> Create a checkpoint save every two in-game years. Then reload the saves in chronological order to identify the point at which loading begins to fail.</p>
-              <p><strong>Purpose:</strong> Compare loading results at different campaign dates to narrow down when the failure first appears and focus the subsequent save-data investigation.</p>
-            </li>
             <li class="timeline-step">
               <h4 class="step-title">MOD &amp; External Mechanics Investigation</h4>
               <p><strong>Object:</strong> National power visualization, campaign visualization, Harmony, subject types, and <code>can_ally</code>.</p>
