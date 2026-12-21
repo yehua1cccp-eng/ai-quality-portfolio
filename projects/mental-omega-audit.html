@@ -118,22 +118,22 @@
       <article class="prose">
         <section id="project-overview" aria-labelledby="overview-heading">
           <h2 id="overview-heading">项目概览（Project Overview）</h2>
-          <p>This project reworked the AI configurations of nine factions in Mental Omega 3.36 to address limitations in the original AI's squad composition and tactical variety.</p>
+          <p>This project reworked the AI configurations of nine factions in Mental Omega 3.36 to address limitations in the original AI's squad composition and tactical variety. The scope varied by faction: seven factions received extensive squad reconstruction, while CN and LC received partial reconstruction and targeted modifications rather than a full reset.</p>
           <p>The project combined AI-assisted configuration generation with human-led tactical design. AI generated initial formation proposals and assisted with configuration generation, while I defined design goals, reviewed and revised formations, and completed the final design and validation based on practical tactical requirements.</p>
-          <p class="zh" lang="zh-CN">本项目针对《心灵终结 3.36》原版 AI 编队构成单一、战术选择有限等问题，对九个阵营的 AI 配置进行了重构。</p>
+          <p class="zh" lang="zh-CN">本项目针对《心灵终结 3.36》原版 AI 编队构成单一、战术选择有限等问题，对九个阵营的 AI 配置进行了不同程度的重构：其中七个阵营进行了较大范围的队伍重建，CN、LC 两个阵营则采用部分重构与定向修改相结合的方式，并未进行完整重置。</p>
           <p class="zh" lang="zh-CN">项目采用 AI 辅助配置生成、人工主导战术设计的方式：AI 负责生成初始配队方案并辅助配置生成；本人负责制定设计目标、审查和调整配队方案，并根据实际战术需求完成最终设计与验证。</p>
         </section>
 
         <section id="project-results" aria-labelledby="results-heading">
           <h2 id="results-heading">项目成果（Project Results）</h2>
 <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>重构九个阵营的 AI 配置：US、PF、EA、LC、CN、RU、PC、HQ、SC。</li>
+            <li>对九个阵营的 AI 配置进行了不同程度的重构：US、PF、EA、RU、HQ、PC、SC 七个阵营进行了较大范围的队伍重建；CN、LC 两个阵营采用部分重构与定向修改相结合的方式，未进行完整重置。</li>
             <li>在九个已重构阵营中，七个阵营新建了 214 支主队：US、EA、PF、RU、HQ、PC、SC。</li>
             <li>核心交付文件 <code>aimo2.ini</code> 共 14,680 行。</li>
             <li>通过 <code>aimo.ini</code> 中的配置引用加载新增 AI 配置。</li>
           </ul>
 <ul class="bullet-list">
-            <li>Reworked AI configurations for nine factions: US, PF, EA, LC, CN, RU, PC, HQ, and SC.</li>
+            <li>Reworked AI configurations for nine factions: US, PF, EA, LC, CN, RU, PC, HQ, and SC. The scope varied: seven factions received extensive squad reconstruction, while CN and LC received partial reconstruction and targeted modifications rather than a full reset.</li>
             <li>Created 214 new main squads across seven of the nine reworked factions: US, EA, PF, RU, HQ, PC, and SC.</li>
             <li>Delivered <code>aimo2.ini</code>, containing 14,680 lines of configuration.</li>
             <li>Integrated the additional AI configuration through an include reference in <code>aimo.ini</code>.</li>
@@ -142,7 +142,7 @@
         <section id="my-contributions" aria-labelledby="contributions-heading">
           <h2 id="contributions-heading">我的工作（My Contributions）</h2>
           <ul class="bullet-list">
-            <li>Defined tactical objectives and formation strategies for each faction.</li>
+            <li>Defined tactical objectives and formation strategies for each faction, and selected the reconstruction scope according to each faction's existing configuration.</li>
             <li>Reviewed AI-generated formation proposals and adjusted unit composition and counts.</li>
             <li>Replaced entire squad compositions or removed squads that did not meet design goals or tactical requirements.</li>
             <li>Modified squad behavior scripts to align in-game behavior with tactical roles.</li>
@@ -150,7 +150,7 @@
           </ul>
           <p>The AI coding assistant wrote and ran the configuration generators, validators, and audit scripts. I defined requirements, guided the work, reviewed the actual configurations, and made the final decisions.</p>
           <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>制定各阵营的战术设计目标与编队方向。</li>
+            <li>制定各阵营的战术设计目标与编队方向，并根据各阵营原有配置情况确定重构范围。</li>
             <li>审查 AI 生成的初始配队方案，调整单位构成和数量。</li>
             <li>根据战术需求，整体替换不符合设计目标的队伍编制，或删除不符合设计目标的队伍。</li>
             <li>修改队伍行为脚本，使实际行为与战术定位一致。</li>
@@ -182,7 +182,7 @@
         <section id="scope-limitations" aria-labelledby="limitations-heading">
           <h2 id="limitations-heading">项目范围与限制（Scope &amp; Limitations）</h2>
           <ul class="bullet-list">
-            <li>The three Foehn factions (Guild1, Guild2, and Guild3) were not reworked.</li>
+            <li>The three Foehn factions (Guild1, Guild2, and Guild3) were not included. Among the nine included factions, CN and LC received partial reconstruction and targeted modifications rather than a full reset.</li>
             <li>A static audit of <code>aimo.ini</code> and <code>aimo2.ini</code> identified 56 structural override risks involving original configuration definitions. These risks remain unfixed and are documented as known pending items.</li>
             <li>Some squads may not generate normally when certain game options are disabled.</li>
             <li>The actual appearance timing and related behavior of some high-cost squads have not been fully verified.</li>
@@ -190,7 +190,7 @@
           </ul>
           <p>The 56 structural override risks involving original configuration definitions come from static audit and are documented separately from issues identified during in-game testing, which were corrected and verified through regression testing. The static-audit risks remain unfixed and are not presented as corrected or resolved.</p>
           <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>焚风三家（Guild1、Guild2、Guild3）未进行重构。</li>
+            <li>焚风三家（Guild1、Guild2、Guild3）未纳入本次重构；纳入项目的九个阵营中，CN、LC 采用部分重构与定向修改相结合的方式，并未完整重置。</li>
             <li>对 <code>aimo.ini</code> 和 <code>aimo2.ini</code> 进行静态审计后，识别出 56 处涉及原版配置定义的结构性覆盖风险；这些风险尚未修复，仍作为已知待处理事项记录。</li>
             <li>部分队伍在特定游戏选项关闭时可能无法正常生成。</li>
             <li>部分高成本队伍的实际出场时间及相关行为尚未充分验证。</li>
