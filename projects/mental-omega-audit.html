@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation | Game QA &amp; Quality Analysis Portfolio</title>
-  <meta name="description" content="Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation. Independent project delivering aimo2.ini (14,680 lines). AI-assisted configuration generation and human-led tactical design: reworked AI configurations for 9 factions and created 214 new main squads across seven of the nine reworked factions: US, EA, PF, RU, HQ, PC, and SC.">
+  <title>Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</title>｜游戏质量保障作品集</title>
+  <meta name="description" content="心灵终结 3.36 九个阵营 AI 配置重构与质量验证项目，包含人工战术设计、静态配置审查及游戏内测试。">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -56,43 +56,43 @@
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true">Q</span>
-        <span class="brand-text">Game QA Portfolio</span>
+        <span class="brand-text">游戏 QA 作品集</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true">≡</span>
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label">菜单 Menu</span>
       </button>
-      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <nav class="site-nav" id="primary-nav" aria-label="主导航 Primary">
         <ul class="nav-list">
           <li class="nav-item">
-            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../index.html">首页</a>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">AI-Assisted Analysis</span>
+            <span class="nav-group-label">AI 辅助分析</span>
             <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-evaluation">
-              AI-Assisted Analysis <span class="caret" aria-hidden="true">▾</span>
+              AI 辅助分析 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-evaluation">
-              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
-              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/multi-turn-context.html">案例 001 — 多轮上下文评测</a></li>
+              <li><a href="../evaluation/answer-comparison.html">案例 002 — AI 回答对比评测</a></li>
               </ul>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">QA Projects</span>
+            <span class="nav-group-label">QA 项目</span>
             <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-projects">
-              QA Projects <span class="caret" aria-hidden="true">▾</span>
+              QA 项目 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-projects">
-              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
-              <li><a href="../projects/mental-omega-audit.html" aria-current="page">Project 02 — Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</a></li>
-              <li><a href="../projects/eu4-debugging.html">Project 03 — Europa Universalis IV — Mod Save Loading Crash Investigation</a></li>
+              <li><a href="../projects/game-qa.html">项目 01 — 游戏测试与社区运营</a></li>
+              <li><a href="../projects/mental-omega-audit.html" aria-current="page">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</a></li>
+              <li><a href="../projects/eu4-debugging.html">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</a></li>
             </ul>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../methodology/evaluation-method.html">Methodology</a>
+            <a class="nav-link" href="../methodology/evaluation-method.html">评估方法</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../about.html">About</a>
+            <a class="nav-link" href="../about.html">关于我</a>
           </li>
         </ul>
       </nav>
@@ -101,9 +101,9 @@
 
   <main id="main" class="page" tabindex="-1">
     <div class="container container--narrow">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <nav class="breadcrumbs" aria-label="页面路径">
         <ol>
-          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html">首页</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="../index.html#projects">Projects</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Project 02</span></li>
         </ol>
@@ -111,8 +111,8 @@
 
       <header class="page-head">
         <p class="eyebrow">Independent Project <span aria-hidden="true">·</span> <span lang="zh-CN">独立项目</span></p>
-        <h1>Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</h1>
-        <p class="page-subtitle" lang="zh-CN">心灵终结 3.36 — AI 配置重构与质量验证</p>
+        <h1>心灵终结 3.36 — AI 配置重构与质量验证</h1>
+        <p class="page-subtitle">Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</p>
       </header>
 
       <article class="prose">
@@ -126,19 +126,18 @@
 
         <section id="project-results" aria-labelledby="results-heading">
           <h2 id="results-heading">2. Project Results <span lang="zh-CN">｜项目成果</span></h2>
-          <ul class="bullet-list">
-            <li>Reworked AI configurations for nine factions: US, PF, EA, LC, CN, RU, PC, HQ, and SC.</li>
-            <li>Created 214 new main squads across seven of the nine reworked factions: US, EA, PF, RU, HQ, PC, and SC.</li>
-            <li>Delivered <code>aimo2.ini</code>, containing 14,680 lines of configuration.</li>
-            <li>Integrated the additional AI configuration through an include reference in <code>aimo.ini</code>.</li>
-          </ul>
-          <ul class="bullet-list zh-list" lang="zh-CN">
+<ul class="bullet-list zh-list" lang="zh-CN">
             <li>重构九个阵营的 AI 配置：US、PF、EA、LC、CN、RU、PC、HQ、SC。</li>
             <li>在九个已重构阵营中，七个阵营新建了 214 支主队：US、EA、PF、RU、HQ、PC、SC。</li>
             <li>核心交付文件 <code>aimo2.ini</code> 共 14,680 行。</li>
             <li>通过 <code>aimo.ini</code> 中的配置引用加载新增 AI 配置。</li>
           </ul>
-        </section>
+<ul class="bullet-list">
+            <li>Reworked AI configurations for nine factions: US, PF, EA, LC, CN, RU, PC, HQ, and SC.</li>
+            <li>Created 214 new main squads across seven of the nine reworked factions: US, EA, PF, RU, HQ, PC, and SC.</li>
+            <li>Delivered <code>aimo2.ini</code>, containing 14,680 lines of configuration.</li>
+            <li>Integrated the additional AI configuration through an include reference in <code>aimo.ini</code>.</li>
+          </ul></section>
 
         <section id="my-contributions" aria-labelledby="contributions-heading">
           <h2 id="contributions-heading">3. My Contributions <span lang="zh-CN">｜我的工作</span></h2>
@@ -275,21 +274,21 @@
         </details>
       </article>
 
-      <nav class="pager" aria-label="Project navigation">
+      <nav class="pager" aria-label="项目导航">
         <ul class="pager-list">
           <li class="pager-prev">
             <a class="pager-link" href="game-qa.html">
-              <span class="pager-label">Previous project</span>
-              <span class="pager-title">Project 01 — Game QA &amp; Community Operations</span>
+              <span class="pager-label">上一个项目</span>
+              <span class="pager-title">项目 01 — 游戏测试与社区运营</span>
             </a>
           </li>
           <li class="pager-all">
-            <a class="pager-all-link" href="../index.html#projects">All QA projects</a>
+            <a class="pager-all-link" href="../index.html#projects">全部 QA 项目</a>
           </li>
           <li class="pager-next">
             <a class="pager-link" href="eu4-debugging.html">
-              <span class="pager-label">Next project</span>
-              <span class="pager-title">Project 03 — Europa Universalis IV — Mod Save Loading Crash Investigation</span>
+              <span class="pager-label">下一个项目</span>
+              <span class="pager-title">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</span>
             </a>
           </li>
         </ul>
@@ -300,11 +299,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-title">Game QA &amp; Quality Analysis Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
-      <nav class="footer-nav" aria-label="Footer">
+      <nav class="footer-nav" aria-label="页脚导航">
         <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../methodology/evaluation-method.html">Methodology</a></li>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../about.html">关于我</a></li>
+          <li><a href="../methodology/evaluation-method.html">评估方法</a></li>
         </ul>
       </nav>
     </div>
