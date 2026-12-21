@@ -77,53 +77,59 @@
       </header>
 
       <article class="prose">
-        <section aria-labelledby="objective">
-          <h2 id="objective">测试目的（Test Objective）</h2>
-          <p>Evaluate whether an AI model can retain user information and correctly update its understanding across multiple conversation turns.</p>
-          <p class="zh" lang="zh-CN">检查 AI 能否记住多轮对话中的用户信息，并根据后续补充正确更新判断。</p>
-        </section>
-
-        <section aria-labelledby="process">
-          <h2 id="process">测试过程（Test Process）</h2>
-          <p>The user gradually provided information about their work experience, language proficiency, available working hours, and career preferences.</p>
-          <p class="zh" lang="zh-CN">用户逐步提供工作经历、语言能力、可投入时间和职业偏好，要求模型推荐合适的远程 AI 评测岗位。</p>
-        </section>
-
-        <section aria-labelledby="issues">
-          <h2 id="issues">发现的问题（Identified Issues）</h2>
+        <section lang="zh-CN" aria-labelledby="case-001-zh">
+          <h2 id="case-001-zh">测试目的</h2>
+          <p>检查模型能否在多轮对话中准确保留用户提供的信息，并根据后续补充及时调整判断。</p>
+          <h2>测试过程</h2>
+          <p>用户在对话中逐步补充自己的工作经历、语言能力、可投入的工作时间和职业偏好，并要求模型据此推荐合适的远程 AI 评测岗位。</p>
+          <h2>发现的问题</h2>
           <div class="compare-grid">
             <div class="compare-card compare-card--a">
               <h3 class="compare-title">Model A</h3>
               <ul>
-                <li>Mostly retained the user's background and preferences.</li>
-                <li>Made some assumptions about part-time opportunities and contract conditions without specific evidence.</li>
+                <li>基本保留了用户的个人背景和求职偏好。</li>
+                <li>对兼职机会和合同条件作出了一些推断，但没有提供具体依据。</li>
+              </ul>
+            </div>
+            <div class="compare-card compare-card--b">
+              <h3 class="compare-title">Model B</h3>
+              <ul>
+                <li>虚构用户具有商业 AI 评测经历。</li>
+                <li>将用户每周可投入的时间从 30 小时错误改为 40 小时。</li>
+                <li>夸大用户的英语能力。</li>
+                <li>在用户已表达偏好的情况下，仍推荐以编程为主要要求的岗位。</li>
+              </ul>
+            </div>
+          </div>
+          <h2>评测结论</h2>
+          <p>Model A 在保留上下文和理解用户需求方面表现更好。Model B 虽然语言流畅，却错误使用了多项用户信息，导致推荐结果偏离实际需求。</p>
+        </section>
+        <section lang="en" aria-labelledby="case-001-en">
+          <h2 id="case-001-en">Test Objective</h2>
+          <p>Evaluate whether a model can retain information provided across multiple turns and update its understanding when the user adds new details.</p>
+          <h2>Test Process</h2>
+          <p>The user gradually provided information about work experience, language proficiency, available working hours, and career preferences, then asked the models to recommend suitable remote AI evaluation roles.</p>
+          <h2>Identified Issues</h2>
+          <div class="compare-grid">
+            <div class="compare-card compare-card--a">
+              <h3 class="compare-title">Model A</h3>
+              <ul>
+                <li>Mostly retained the user's background and job preferences.</li>
+                <li>Made assumptions about part-time opportunities and contract conditions without providing specific evidence.</li>
               </ul>
             </div>
             <div class="compare-card compare-card--b">
               <h3 class="compare-title">Model B</h3>
               <ul>
                 <li>Invented commercial AI evaluation experience.</li>
-                <li>Changed the user's availability from 30 to 40 hours per week.</li>
+                <li>Changed the user's stated availability from 30 to 40 hours per week.</li>
                 <li>Overstated the user's English proficiency.</li>
                 <li>Recommended programming-intensive roles despite the user's stated preferences.</li>
               </ul>
             </div>
           </div>
-
-          <div class="zh-block" lang="zh-CN">
-            <p class="zh-label"><strong>中文说明：</strong></p>
-            <ul>
-              <li>Model A：整体理解正确，但对兼职机会和合同条件有未经确认的推断。</li>
-              <li>Model B：虚构商业 AI 评测经历、错误修改工作时间、夸大英语能力，并推荐不符合用户偏好的开发岗位。</li>
-            </ul>
-          </div>
-        </section>
-
-        <section aria-labelledby="conclusion">
-          <h2 id="conclusion">评测结论（Evaluation Conclusion）</h2>
-          <p>Model A performed better in context retention and user requirement alignment.</p>
-          <p>Model B demonstrated significant context misuse despite fluent language.</p>
-          <p class="zh" lang="zh-CN">Model A 在上下文保持和需求理解方面表现更好。Model B 虽然表达流畅，但存在明显的上下文误用。</p>
+          <h2>Evaluation Conclusion</h2>
+          <p>Model A performed better in context retention and understanding the user's requirements. Model B produced fluent language but misused several pieces of user information, resulting in recommendations that did not fit the user's actual needs.</p>
         </section>
       </article>
 
