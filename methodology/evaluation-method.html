@@ -77,43 +77,54 @@
 
       <article class="prose">
         <section lang="zh-CN" aria-labelledby="method-zh">
-          <h2 id="method-zh">评估方法概述</h2>
-          <p class="zh">我根据用户需求、已有上下文和可核实的证据评估 AI 回答。</p>
-          <p class="zh">主要关注准确性、上下文使用、一致性、实用性、自然度、易用性和交互体验；表达清晰度作为辅助观察项。</p>
-          <p class="zh">发现问题时，明确记录问题内容、发生位置、影响及证据。区分已确认的事实错误与缺乏依据的说法。</p>
-          <p class="zh">不同评估者可能有不同判断；只要有合理依据，就应该保留并记录分歧。</p>
-        </section>
-        <section aria-labelledby="how-i-evaluate">
-          <h2 id="how-i-evaluate">AI 回答评估维度（How I Evaluate AI Responses）</h2>
-          <p>I evaluate AI responses based on the user's request, available context, and verifiable evidence.</p>
-          <p>My evaluation focuses on:</p>
+          <h2 id="method-zh">评估方法</h2>
+          <p>评估 AI 回答时，我会结合用户提出的任务、对话中已经提供的信息，以及能够核实的证据进行判断。</p>
+          <p>主要检查以下方面：事实是否准确、是否正确理解和使用上下文、前后表述是否一致、是否真正回应用户需求，以及表达是否自然、清楚、便于使用。</p>
+          <p>发现问题后，我会记录具体问题、出现位置、可能造成的影响和支持判断的证据，并区分已经证实的事实错误与缺少依据的说法。</p>
+          <p>评估结果不一定只有一个答案。如果不同评估者的判断有合理依据，应保留分歧，并说明各自采用的判断标准，而不是直接把不同意见判定为错误。</p>
+          <h3>评估维度</h3>
           <ul class="focus-list">
-            <li><strong>Accuracy</strong> — Are the claims factually correct?</li>
-            <li><strong>Context</strong> — Does the response correctly use the information provided by the user?</li>
-            <li><strong>Consistency</strong> — Does it contradict earlier information or its own statements?</li>
-            <li><strong>Helpfulness</strong> — Does it address the actual request?</li>
-            <li><strong>Naturalness</strong> — Does the response read naturally and fluently, with language and tone appropriate to the context?</li>
-            <li><strong>Ease of Use</strong> — Is the response clear and well-organized, so the user can quickly understand it and act on it?</li>
-            <li><strong>Enjoyment</strong> — Does the interaction feel natural, smooth, and comfortable?</li>
+            <li><strong>准确性：</strong>回答中的事实和数据是否正确？</li>
+            <li><strong>上下文理解：</strong>是否正确使用用户已经提供的信息，并根据后续补充及时更新判断？</li>
+            <li><strong>一致性：</strong>是否与此前信息或回答自身的其他表述相矛盾？</li>
+            <li><strong>需求适配：</strong>是否解决了用户实际提出的问题，而不是转向无关任务？</li>
+            <li><strong>自然度：</strong>语言是否通顺，语气是否符合当前交流场景？</li>
+            <li><strong>易用性：</strong>内容是否清楚、有条理，用户能否据此理解并采取行动？</li>
+            <li><strong>交互体验：</strong>对话过程是否连贯，交流是否顺畅？</li>
           </ul>
-          <p><strong>Clarity (auxiliary observation)</strong> — Is the response understandable and well-structured?</p>
-        </section>
-        <section aria-labelledby="issue-identification">
-          <h2 id="issue-identification">问题识别与证据记录（Issue Identification）</h2>
-          <p>When I identify a problem, I focus on:</p>
+          <p><strong>辅助观察项——清晰度：</strong>信息是否容易理解，结构是否便于阅读。清晰度会影响易用性，但不替代事实准确性。</p>
+          <h3>问题记录</h3>
           <ul class="focus-list">
-            <li><strong>What went wrong:</strong> The specific incorrect or unsupported statement.</li>
-            <li><strong>Where it happened:</strong> The relevant sentence or section.</li>
-            <li><strong>Why it matters:</strong> Its impact on the answer.</li>
-            <li><strong>Evidence:</strong> The source or conversation context supporting the finding.</li>
+            <li><strong>问题是什么：</strong>指出错误、遗漏或缺乏依据的具体内容。</li>
+            <li><strong>问题在哪里：</strong>标明相关句子或段落。</li>
+            <li><strong>有什么影响：</strong>说明它如何影响回答质量或用户决策。</li>
+            <li><strong>判断依据是什么：</strong>记录对话上下文、原始资料或其他可核实证据。</li>
           </ul>
-          <p class="principle">I distinguish confirmed factual errors from unsupported claims. Different evaluators may reach different conclusions, and reasonable disagreements should be documented rather than automatically treated as mistakes.</p>
         </section>
-
-
-
-
-
+        <section lang="en" aria-labelledby="method-en">
+          <h2 id="method-en">Evaluation Method</h2>
+          <p>I evaluate AI responses against the user's actual request, the information already available in the conversation, and evidence that can be verified.</p>
+          <p>The main areas are factual accuracy, context understanding, consistency, relevance to the user's needs, naturalness, usability, and interaction quality.</p>
+          <h3>Evaluation Dimensions</h3>
+          <ul class="focus-list">
+            <li><strong>Accuracy:</strong> Are the factual claims and figures correct?</li>
+            <li><strong>Context:</strong> Does the response use previously provided information correctly and update its understanding when new information is added?</li>
+            <li><strong>Consistency:</strong> Does it contradict earlier information or other parts of its own response?</li>
+            <li><strong>Relevance:</strong> Does it address the user's actual request rather than shifting to an unrelated task?</li>
+            <li><strong>Naturalness:</strong> Is the language fluent, with a tone appropriate to the situation?</li>
+            <li><strong>Usability:</strong> Is the response clear and organized enough for the user to understand and act on?</li>
+            <li><strong>Interaction Quality:</strong> Is the conversation coherent and smooth?</li>
+          </ul>
+          <p><strong>Clarity (supporting observation):</strong> Is the information easy to understand and navigate? Clarity contributes to usability but does not replace factual accuracy.</p>
+          <h3>Issue Documentation</h3>
+          <ul class="focus-list">
+            <li><strong>What:</strong> Identify the specific error, omission, or unsupported claim.</li>
+            <li><strong>Where:</strong> Point to the relevant sentence or section.</li>
+            <li><strong>Impact:</strong> Explain how it affects response quality or the user's decision.</li>
+            <li><strong>Evidence:</strong> Record the conversation context, source material, or other verifiable basis for the finding.</li>
+          </ul>
+          <p class="principle">Evaluators may reasonably disagree. When their judgments are supported by different but defensible criteria, the disagreement should be documented rather than automatically treated as an error.</p>
+        </section>
       </article>
     </div>
   </main>
