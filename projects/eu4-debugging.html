@@ -29,16 +29,6 @@
             <a class="nav-link" href="../index.html">首页</a>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">AI 辅助分析</span>
-            <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-evaluation">
-              AI 辅助分析 <span class="caret" aria-hidden="true">▾</span>
-            </button>
-            <ul class="dropdown-menu" id="menu-evaluation">
-              <li><a href="../evaluation/multi-turn-context.html">案例 001 — 多轮上下文评测</a></li>
-              <li><a href="../evaluation/answer-comparison.html">案例 002 — AI 回答对比评测</a></li>
-              </ul>
-          </li>
-          <li class="nav-item nav-item--dropdown">
             <span class="nav-group-label">QA 项目</span>
             <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-projects">
               QA 项目 <span class="caret" aria-hidden="true">▾</span>
@@ -48,9 +38,6 @@
               <li><a href="../projects/mental-omega-audit.html">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</a></li>
               <li><a href="../projects/eu4-debugging.html" aria-current="page">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</a></li>
             </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../methodology/evaluation-method.html">评估方法</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="../about.html">关于我</a>
@@ -94,6 +81,14 @@
               <dd>EU4 / 30+ Mods</dd>
             </div>
           </dl>
+
+          <h3 class="subheading">调查结论摘要</h3>
+          <ul>
+            <li><strong>问题：</strong>EU4 在 30+ MOD 环境下，部分存档可正常运行，却在重新加载时崩溃。</li>
+            <li><strong>定位：</strong>调查最终锁定至 REB 国家相关的 <code>genoa_bank.99</code> 事件，其每 30 天重复调度的 <code>delayed_event</code> 导致 <code>from</code> 引用链持续嵌套累积。</li>
+            <li><strong>验证：</strong>约 1,830 层时存档仍可读取，约 1,840 层时发生崩溃；移除对应延迟事件后，原存档恢复读取。</li>
+            <li><strong>个人职责：</strong>制定调查目标与排查方向，审核 39 个 Python 分析脚本的输出，并通过存档对照实验验证结论。</li>
+          </ul>
 
           <h3 class="subheading">项目背景</h3>
           <p class="zh">在涉及 30 多个 MOD 的游戏环境中，发现游戏运行正常，但部分存档在重新加载时发生崩溃。</p>
@@ -303,7 +298,6 @@
         <ul>
           <li><a href="../index.html">首页</a></li>
           <li><a href="../about.html">关于我</a></li>
-          <li><a href="../methodology/evaluation-method.html">评估方法</a></li>
         </ul>
       </nav>
     </div>
