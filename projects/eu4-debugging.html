@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU4 MOD 存档加载崩溃调查（Europa Universalis IV）</title>
-  <meta name="description" content="Europa Universalis IV 多 MOD 环境存档加载崩溃调查，记录调查过程、事件引用链分析与验证边界。">
+  <title>EU4 MOD 读档崩溃调查（Europa Universalis IV）</title>
+  <meta name="description" content="Europa Universalis IV 多 MOD 环境读档崩溃调查，记录调查过程、事件引用链分析与验证边界。">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -36,7 +36,7 @@
             <ul class="dropdown-menu" id="menu-projects">
               <li><a href="../projects/game-qa.html">项目 01 — 游戏测试与社区运营</a></li>
               <li><a href="../projects/mental-omega-audit.html">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</a></li>
-              <li><a href="../projects/eu4-debugging.html" aria-current="page">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</a></li>
+              <li><a href="../projects/eu4-debugging.html" aria-current="page">项目 03 — Europa Universalis IV — MOD 读档崩溃调查</a></li>
             </ul>
           </li>
           <li class="nav-item">
@@ -59,7 +59,7 @@
 
       <header class="page-head">
         <p class="eyebrow">Root Cause Investigation <span aria-hidden="true">·</span> <span lang="zh-CN">根因调查</span></p>
-        <h1>Europa Universalis IV — MOD 存档加载崩溃调查</h1>
+        <h1>Europa Universalis IV — MOD 读档崩溃调查</h1>
         <p class="page-subtitle">Europa Universalis IV — Mod Save Loading Crash Investigation</p>
       </header>
 
@@ -99,25 +99,25 @@
             <li class="timeline-step">
               <h4 class="step-title">MOD 与外部机制排查</h4>
               <p><strong>排查对象：</strong>国力可视化、战役可视化、Harmony、附庸类型、<code>can_ally</code>。</p>
-              <p><strong>调查目的：</strong>排查新增 MOD 机制和外部机制是否与存档加载崩溃有关。</p>
+              <p><strong>调查目的：</strong>排查新增 MOD 机制和外部机制是否与读档崩溃有关。</p>
               <p><strong>得到的结果：</strong>本阶段未确认致因；调查继续转向存档变量。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">存档变量排查</h4>
               <p><strong>排查对象：</strong><code>dev_points</code>、天主教融合、天命改革、诏书、基建理念、<code>mv</code>、<code>flags</code>、银行变量。</p>
-              <p><strong>调查目的：</strong>检查这些存档变量是否与存档加载崩溃有关。</p>
+              <p><strong>调查目的：</strong>检查这些存档变量是否与读档崩溃有关。</p>
               <p><strong>得到的结果：</strong>本阶段未确认致因；调查继续转向游戏玩法。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">游戏玩法排查</h4>
               <p><strong>排查对象：</strong>柚子化、四张夺取地图和约、割让省份、奇观、宗教同盟、海军霸权、65 个省份易主、利玛窦。</p>
-              <p><strong>调查目的：</strong>排查这些游戏玩法因素是否与存档加载崩溃有关。</p>
+              <p><strong>调查目的：</strong>排查这些游戏玩法因素是否与读档崩溃有关。</p>
               <p><strong>得到的结果：</strong>本阶段未确认致因；调查继续转向建筑。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">建筑排查</h4>
               <p><strong>排查对象：</strong>存档中的建筑数据——大规模回滚 9,867 条建筑记录（涉及 48 种建筑 key、2,404 个省份）；清零两种后期出现的建筑 key：<code>stock_exchange</code>（1 条）和 <code>glorious_monument</code>（3 条）；另做折半对照，删除前 24 种建筑 key 的 3,999 条记录。</p>
-              <p><strong>调查目的：</strong>检查建筑数据是否与存档加载崩溃有关。</p>
+              <p><strong>调查目的：</strong>检查建筑数据是否与读档崩溃有关。</p>
               <p><strong>得到的结果：</strong>回滚测试档仍然崩溃；本阶段未确认致因，调查继续进入存档数据块替换实验。</p>
             </li>
             <li class="timeline-step">
@@ -136,12 +136,12 @@
               <h4 class="step-title">根因定位</h4>
               <p><strong>排查对象：</strong>REB 的 <code>genoa_bank.99</code> 事件、其每 30 天重复的 <code>delayed_event</code> 调度，以及 <code>from</code> 引用链。</p>
               <p><strong>调查目的：</strong>追踪延迟事件的触发与引用关系，查明引用链增长的机制。</p>
-              <p><strong>得到的结果：</strong>定位到 REB 的 <code>genoa_bank.99</code>：每 30 天重复 <code>delayed_event</code>，<code>from</code> 引用链持续嵌套并随游戏时间累积；游戏运行期间未必立即崩溃，但累积的引用链最终影响存档加载。</p>
+              <p><strong>得到的结果：</strong>定位到 REB 的 <code>genoa_bank.99</code>：每 30 天重复 <code>delayed_event</code>，<code>from</code> 引用链持续嵌套并随游戏时间累积；游戏运行期间未必立即崩溃，但累积的引用链最终导致读档崩溃。</p>
             </li>
             <li class="timeline-step">
               <h4 class="step-title">结果验证</h4>
               <p><strong>排查对象：</strong>约 1830 层与约 1840 层引用链对应的存档，以及删除对应延迟事件后的读取结果。</p>
-              <p><strong>调查目的：</strong>验证引用链累积与存档加载行为之间的关联，并检查删除对应事件后的读取表现。</p>
+              <p><strong>调查目的：</strong>验证引用链累积与读档过程之间的关联，并检查删除对应事件后的读取表现。</p>
               <p><strong>得到的结果：</strong>约 1830 层时存档仍可读取，约 1840 层时发生崩溃；删除对应延迟事件后，原存档恢复读取。</p>
             </li>
           </ol>
@@ -158,7 +158,7 @@
           <p class="zh">最终将调查范围锁定至 REB 国家相关数据。</p>
 
           <h3 class="subheading">事件机制</h3>
-          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → 每 30 天重复 <code>delayed_event</code> → <code>from</code> 引用链持续嵌套 → 引用链随游戏时间累积 → 影响存档加载。</p></div>
+          <div class="mechanism-panel"><p><strong>REB</strong> → <code>genoa_bank.99</code> → 每 30 天重复 <code>delayed_event</code> → <code>from</code> 引用链持续嵌套 → 引用链随游戏时间累积 → 导致读档崩溃。</p></div>
 
           <h3 class="subheading">调查结果</h3>
           <p class="zh">定位到 <code>genoa_bank.99</code> 中持续累积的 <code>from</code> 引用链问题。</p>
