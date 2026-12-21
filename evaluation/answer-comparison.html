@@ -77,58 +77,63 @@
       </header>
 
       <article class="prose">
-        <section aria-labelledby="objective">
-          <h2 id="objective">测试目的（Test Objective）</h2>
-          <p>Evaluate whether AI models can recommend appropriate next steps based on the user's current project progress and explicit preferences.</p>
-          <p class="zh" lang="zh-CN">检查 AI 能否根据项目进度和用户明确表达的偏好，提供合适的下一步建议。</p>
-        </section>
-
-        <section aria-labelledby="process">
-          <h2 id="process">测试过程（Test Process）</h2>
-          <p>The user wanted to complete portfolio content before building a website.</p>
+        <section lang="zh-CN" aria-labelledby="case-002-zh">
+          <h2 id="case-002-zh">测试目的</h2>
+          <p>检查模型能否结合用户当前的项目进度和明确表达的偏好，判断下一步应该优先完成什么。</p>
+          <h2>测试过程</h2>
+          <p>当时，用户希望先完善作品集内容，暂时不开始制作网站。两个模型给出了不同建议：</p>
           <ul class="bullet-list">
-            <li>Model A recommended creating another factual verification case.</li>
-            <li>Model B recommended building the website first.</li>
+            <li>Model A：建议继续制作一个事实核查案例。</li>
+            <li>Model B：建议先着手建设网站。</li>
           </ul>
-          <p class="zh" lang="zh-CN">用户希望先完善作品集内容，暂时不制作网站。</p>
-          <ul class="bullet-list zh-list" lang="zh-CN">
-            <li>A 建议继续制作事实核查案例。</li>
-            <li>B 建议优先建设网站。</li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="issues">
-          <h2 id="issues">发现的问题（Identified Issues）</h2>
+          <h2>发现的问题</h2>
           <div class="compare-grid">
             <div class="compare-card compare-card--a">
               <h3 class="compare-title">Model A</h3>
               <ul>
-                <li>Recommendation aligned with the user's workflow.</li>
-                <li>Proposed steps were relatively complicated and time-consuming.</li>
+                <li>建议方向符合用户当时的工作顺序。</li>
+                <li>提出的执行步骤相对复杂，预计需要投入较多时间。</li>
               </ul>
             </div>
             <div class="compare-card compare-card--b">
               <h3 class="compare-title">Model B</h3>
               <ul>
-                <li>Ignored the user's content-first requirement.</li>
+                <li>没有遵循用户先完善内容的明确要求。</li>
+                <li>过早将网站建设列为优先事项。</li>
+              </ul>
+            </div>
+          </div>
+          <h2>评测结论</h2>
+          <p>用户当时将两种回答记录为平局；另一份独立评估则更倾向 Model A。两种判断对执行成本和任务适配性的重视程度不同，因此保留了这一分歧，而没有强行给出统一结论。</p>
+        </section>
+        <section lang="en" aria-labelledby="case-002-en">
+          <h2 id="case-002-en">Test Objective</h2>
+          <p>Evaluate whether a model can recommend an appropriate next step based on the user's current project progress and explicitly stated preferences.</p>
+          <h2>Test Process</h2>
+          <p>At the time, the user wanted to finish the portfolio content before starting website development. The two models made different recommendations:</p>
+          <ul class="bullet-list">
+            <li>Model A recommended creating another factual-verification case.</li>
+            <li>Model B recommended building the website first.</li>
+          </ul>
+          <h2>Identified Issues</h2>
+          <div class="compare-grid">
+            <div class="compare-card compare-card--a">
+              <h3 class="compare-title">Model A</h3>
+              <ul>
+                <li>The recommendation matched the user's intended workflow.</li>
+                <li>The proposed steps were relatively complex and likely to require considerable time.</li>
+              </ul>
+            </div>
+            <div class="compare-card compare-card--b">
+              <h3 class="compare-title">Model B</h3>
+              <ul>
+                <li>Ignored the user's explicit preference to finish the content first.</li>
                 <li>Prioritized website development prematurely.</li>
               </ul>
             </div>
           </div>
-
-          <div class="zh-block" lang="zh-CN">
-            <p class="zh-label"><strong>中文说明：</strong></p>
-            <ul>
-              <li>A：方向符合需求，但执行方案过于复杂。</li>
-              <li>B：忽略内容优先的要求，错误地将网站建设提前。</li>
-            </ul>
-          </div>
-        </section>
-
-        <section aria-labelledby="conclusion">
-          <h2 id="conclusion">评测结论（Evaluation Conclusion）</h2>
-          <p>The user recorded a tie, while a separate assessment preferred Model A. The difference was preserved because the evaluators placed different weights on execution cost and task alignment.</p>
-          <p class="zh" lang="zh-CN">用户记录的结论为平局，另一次评估更倾向 A。双方对执行成本和任务适配性的权重不同，因此保留这一分歧。</p>
+          <h2>Evaluation Conclusion</h2>
+          <p>The user recorded the two responses as a tie, while a separate assessment preferred Model A. The assessments placed different weights on execution cost and alignment with the task, so the disagreement was preserved rather than forced into a single conclusion.</p>
         </section>
       </article>
 
