@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evaluation Method | Game QA &amp; Quality Analysis Portfolio</title>
-  <meta name="description" content="I evaluate AI responses based on the user's request, available context, and verifiable evidence. My evaluation focuses on: Accuracy, Context, Consistency, Helpfulness, Naturalness, Ease of Use, Enjoyment. Clarity is used as an auxiliary observation item.">
+  <title>Evaluation Method</title>｜游戏质量保障作品集</title>
+  <meta name="description" content="AI 回答评估方法：准确性、上下文、一致性、实用性、自然度、易用性与交互体验。">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -17,43 +17,43 @@
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true">Q</span>
-        <span class="brand-text">Game QA Portfolio</span>
+        <span class="brand-text">游戏 QA 作品集</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true">≡</span>
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label">菜单 Menu</span>
       </button>
-      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <nav class="site-nav" id="primary-nav" aria-label="主导航 Primary">
         <ul class="nav-list">
           <li class="nav-item">
-            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../index.html">首页</a>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">AI-Assisted Analysis</span>
+            <span class="nav-group-label">AI 辅助分析</span>
             <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-evaluation">
-              AI-Assisted Analysis <span class="caret" aria-hidden="true">▾</span>
+              AI 辅助分析 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-evaluation">
-              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
-              <li><a href="../evaluation/answer-comparison.html">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/multi-turn-context.html">案例 001 — 多轮上下文评测</a></li>
+              <li><a href="../evaluation/answer-comparison.html">案例 002 — AI 回答对比评测</a></li>
               </ul>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">QA Projects</span>
+            <span class="nav-group-label">QA 项目</span>
             <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-projects">
-              QA Projects <span class="caret" aria-hidden="true">▾</span>
+              QA 项目 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-projects">
-              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
-              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</a></li>
-              <li><a href="../projects/eu4-debugging.html">Project 03 — Europa Universalis IV — Mod Save Loading Crash Investigation</a></li>
+              <li><a href="../projects/game-qa.html">项目 01 — 游戏测试与社区运营</a></li>
+              <li><a href="../projects/mental-omega-audit.html">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</a></li>
+              <li><a href="../projects/eu4-debugging.html">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</a></li>
             </ul>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../methodology/evaluation-method.html" aria-current="page">Methodology</a>
+            <a class="nav-link" href="../methodology/evaluation-method.html" aria-current="page">评估方法</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../about.html">About</a>
+            <a class="nav-link" href="../about.html">关于我</a>
           </li>
         </ul>
       </nav>
@@ -62,21 +62,29 @@
 
   <main id="main" class="page" tabindex="-1">
     <div class="container container--narrow">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <nav class="breadcrumbs" aria-label="页面路径">
         <ol>
-          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html">首页</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Method</span></li>
         </ol>
       </nav>
 
       <header class="page-head">
-        <p class="eyebrow">Method</p>
-        <h1>Evaluation Method</h1>
+        <p class="eyebrow">方法说明（Method）</p>
+        <h1>AI 回答评估方法</h1>
+        <p class="page-subtitle">Evaluation Method</p>
       </header>
 
       <article class="prose">
+        <section lang="zh-CN" aria-labelledby="method-zh">
+          <h2 id="method-zh">评估方法概述</h2>
+          <p class="zh">我根据用户需求、已有上下文和可核实的证据评估 AI 回答。</p>
+          <p class="zh">主要关注准确性、上下文使用、一致性、实用性、自然度、易用性和交互体验；表达清晰度作为辅助观察项。</p>
+          <p class="zh">发现问题时，明确记录问题内容、发生位置、影响及证据。区分已确认的事实错误与缺乏依据的说法。</p>
+          <p class="zh">不同评估者可能有不同判断；只要有合理依据，就应该保留并记录分歧。</p>
+        </section>
         <section aria-labelledby="how-i-evaluate">
-          <h2 id="how-i-evaluate">How I Evaluate AI Responses</h2>
+          <h2 id="how-i-evaluate">AI 回答评估维度（How I Evaluate AI Responses）</h2>
           <p>I evaluate AI responses based on the user's request, available context, and verifiable evidence.</p>
           <p>My evaluation focuses on:</p>
           <ul class="focus-list">
@@ -90,9 +98,8 @@
           </ul>
           <p><strong>Clarity (auxiliary observation)</strong> — Is the response understandable and well-structured?</p>
         </section>
-
         <section aria-labelledby="issue-identification">
-          <h2 id="issue-identification">Issue Identification</h2>
+          <h2 id="issue-identification">问题识别与证据记录（Issue Identification）</h2>
           <p>When I identify a problem, I focus on:</p>
           <ul class="focus-list">
             <li><strong>What went wrong:</strong> The specific incorrect or unsupported statement.</li>
@@ -103,13 +110,10 @@
           <p class="principle">I distinguish confirmed factual errors from unsupported claims. Different evaluators may reach different conclusions, and reasonable disagreements should be documented rather than automatically treated as mistakes.</p>
         </section>
 
-        <section lang="zh-CN" aria-labelledby="method-zh">
-          <h2 id="method-zh">中文说明</h2>
-          <p class="zh">我根据用户需求、已有上下文和可核实的证据评估 AI 回答。</p>
-          <p class="zh">主要关注准确性、上下文使用、一致性、实用性、自然度、易用性和交互体验；表达清晰度作为辅助观察项。</p>
-          <p class="zh">发现问题时，明确记录问题内容、发生位置、影响及证据。区分已确认的事实错误与缺乏依据的说法。</p>
-          <p class="zh">不同评估者可能有不同判断；只要有合理依据，就应该保留并记录分歧。</p>
-        </section>
+
+
+
+
       </article>
     </div>
   </main>
@@ -117,11 +121,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-title">Game QA &amp; Quality Analysis Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
-      <nav class="footer-nav" aria-label="Footer">
+      <nav class="footer-nav" aria-label="页脚导航">
         <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../methodology/evaluation-method.html">Methodology</a></li>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../about.html">关于我</a></li>
+          <li><a href="../methodology/evaluation-method.html">评估方法</a></li>
         </ul>
       </nav>
     </div>
