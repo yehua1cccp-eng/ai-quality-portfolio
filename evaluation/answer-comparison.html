@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Case 002 — Comparative Response Evaluation | Game QA &amp; Quality Analysis Portfolio</title>
-  <meta name="description" content="Evaluate whether AI models can recommend appropriate next steps based on the user's current project progress and explicit preferences.">
+  <title>Case 002 — Comparative Response Evaluation</title>｜游戏质量保障作品集</title>
+  <meta name="description" content="AI 回答对比评测案例：根据项目进度、明确偏好和执行成本比较回答质量。">
   <meta name="theme-color" content="#0e5c4f">
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -17,43 +17,43 @@
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true">Q</span>
-        <span class="brand-text">Game QA Portfolio</span>
+        <span class="brand-text">游戏 QA 作品集</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle-icon" aria-hidden="true">≡</span>
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label">菜单 Menu</span>
       </button>
-      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <nav class="site-nav" id="primary-nav" aria-label="主导航 Primary">
         <ul class="nav-list">
           <li class="nav-item">
-            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../index.html">首页</a>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">AI-Assisted Analysis</span>
+            <span class="nav-group-label">AI 辅助分析</span>
             <button class="nav-link dropdown-toggle is-active" type="button" aria-expanded="false" aria-controls="menu-evaluation">
-              AI-Assisted Analysis <span class="caret" aria-hidden="true">▾</span>
+              AI 辅助分析 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-evaluation">
-              <li><a href="../evaluation/multi-turn-context.html">Case 001 — Multi-turn Context Evaluation</a></li>
-              <li><a href="../evaluation/answer-comparison.html" aria-current="page">Case 002 — Comparative Response Evaluation</a></li>
+              <li><a href="../evaluation/multi-turn-context.html">案例 001 — 多轮上下文评测</a></li>
+              <li><a href="../evaluation/answer-comparison.html" aria-current="page">案例 002 — AI 回答对比评测</a></li>
               </ul>
           </li>
           <li class="nav-item nav-item--dropdown">
-            <span class="nav-group-label">QA Projects</span>
+            <span class="nav-group-label">QA 项目</span>
             <button class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="menu-projects">
-              QA Projects <span class="caret" aria-hidden="true">▾</span>
+              QA 项目 <span class="caret" aria-hidden="true">▾</span>
             </button>
             <ul class="dropdown-menu" id="menu-projects">
-              <li><a href="../projects/game-qa.html">Project 01 — Game QA &amp; Community Operations</a></li>
-              <li><a href="../projects/mental-omega-audit.html">Project 02 — Mental Omega 3.36 — AI Configuration Reconstruction &amp; Quality Validation</a></li>
-              <li><a href="../projects/eu4-debugging.html">Project 03 — Europa Universalis IV — Mod Save Loading Crash Investigation</a></li>
+              <li><a href="../projects/game-qa.html">项目 01 — 游戏测试与社区运营</a></li>
+              <li><a href="../projects/mental-omega-audit.html">项目 02 — 心灵终结 3.36 — AI 配置重构与质量验证</a></li>
+              <li><a href="../projects/eu4-debugging.html">项目 03 — Europa Universalis IV — MOD 存档加载崩溃调查</a></li>
             </ul>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../methodology/evaluation-method.html">Methodology</a>
+            <a class="nav-link" href="../methodology/evaluation-method.html">评估方法</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="../about.html">About</a>
+            <a class="nav-link" href="../about.html">关于我</a>
           </li>
         </ul>
       </nav>
@@ -62,29 +62,29 @@
 
   <main id="main" class="page" tabindex="-1">
     <div class="container container--narrow">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <nav class="breadcrumbs" aria-label="页面路径">
         <ol>
-          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html">首页</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="../index.html#ai-assisted">AI-Assisted Analysis</a></li>
           <li><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Case 002</span></li>
         </ol>
       </nav>
 
       <header class="page-head">
-        <p class="eyebrow">Evaluation</p>
-        <h1>Case 002 — Comparative Response Evaluation</h1>
+        <p class="eyebrow">AI 辅助评测（Evaluation）</p>
+        <h1>案例 002 — AI 回答对比评测</h1>
         <p class="page-subtitle" lang="zh-CN">AI 回答对比评测</p>
       </header>
 
       <article class="prose">
         <section aria-labelledby="objective">
-          <h2 id="objective">1. Test Objective / <span lang="zh-CN">测试目的</span></h2>
+          <h2 id="objective">测试目的（Test Objective）</h2>
           <p>Evaluate whether AI models can recommend appropriate next steps based on the user's current project progress and explicit preferences.</p>
           <p class="zh" lang="zh-CN">检查 AI 能否根据项目进度和用户明确表达的偏好，提供合适的下一步建议。</p>
         </section>
 
         <section aria-labelledby="process">
-          <h2 id="process">2. Test Process / <span lang="zh-CN">测试过程</span></h2>
+          <h2 id="process">测试过程（Test Process）</h2>
           <p>The user wanted to complete portfolio content before building a website.</p>
           <ul class="bullet-list">
             <li>Model A recommended creating another factual verification case.</li>
@@ -98,7 +98,7 @@
         </section>
 
         <section aria-labelledby="issues">
-          <h2 id="issues">3. Identified Issues / <span lang="zh-CN">发现的问题</span></h2>
+          <h2 id="issues">发现的问题（Identified Issues）</h2>
           <div class="compare-grid">
             <div class="compare-card compare-card--a">
               <h3 class="compare-title">Model A</h3>
@@ -126,22 +126,22 @@
         </section>
 
         <section aria-labelledby="conclusion">
-          <h2 id="conclusion">4. Evaluation Conclusion / <span lang="zh-CN">评测结论</span></h2>
+          <h2 id="conclusion">评测结论（Evaluation Conclusion）</h2>
           <p>The user recorded a tie, while a separate assessment preferred Model A. The difference was preserved because the evaluators placed different weights on execution cost and task alignment.</p>
           <p class="zh" lang="zh-CN">用户记录的结论为平局，另一次评估更倾向 A。双方对执行成本和任务适配性的权重不同，因此保留这一分歧。</p>
         </section>
       </article>
 
-      <nav class="pager" aria-label="Case navigation">
+      <nav class="pager" aria-label="案例导航">
         <ul class="pager-list">
           <li class="pager-prev">
             <a class="pager-link" href="multi-turn-context.html">
-              <span class="pager-label">Previous case</span>
-              <span class="pager-title">Case 001 — Multi-turn Context Evaluation</span>
+              <span class="pager-label">上一个案例</span>
+              <span class="pager-title">案例 001 — 多轮上下文评测</span>
             </a>
           </li>
           <li class="pager-all">
-            <a class="pager-all-link" href="../index.html#ai-assisted">AI-assisted cases</a>
+            <a class="pager-all-link" href="../index.html#ai-assisted">AI 辅助分析案例</a>
           </li>
           </ul>
       </nav>
@@ -151,11 +151,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-title">Game QA &amp; Quality Analysis Portfolio <span class="footer-sep" aria-hidden="true">·</span> <span class="footer-name" lang="zh-CN">烨华</span></p>
-      <nav class="footer-nav" aria-label="Footer">
+      <nav class="footer-nav" aria-label="页脚导航">
         <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../methodology/evaluation-method.html">Methodology</a></li>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../about.html">关于我</a></li>
+          <li><a href="../methodology/evaluation-method.html">评估方法</a></li>
         </ul>
       </nav>
     </div>
